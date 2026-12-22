@@ -21,6 +21,7 @@ python pipeline/fetch.py "$DATE" || { echo "[error] 수집 실패"; exit 1; }
 ROOT_URL="file:///$(cygpath -m "$ROOT")/pipeline/social.mjs"
 timeout 900 ego-browser nodejs -e "await import('$ROOT_URL')" || echo "[warn] 소셜 수집 실패 — 레딧·X 없이 진행"
 
+rm -f "work/$DATE/draft.json"   # 이전 실행의 원고 재사용 방지
 for attempt in 1 2; do
   echo "[edit] Claude 편집 시도 $attempt"
   timeout 2400 claude -p "morning-newsletter 스킬을 사용해 $DATE 호를 편집해. 작업 폴더는 현재 repo다. work/$DATE/draft.json을 쓰고 python pipeline/validate.py $DATE 를 통과시켜. 끝나면 분야별 건수만 한 줄로 보고해." \
