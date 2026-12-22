@@ -1,0 +1,86 @@
+{
+ "urls": {
+  "https://www.mk.co.kr/news/economy/12240100": "2026-12-22",
+  "https://www.mk.co.kr/news/economy/12240068": "2026-12-22",
+  "https://www.mk.co.kr/news/economy/12240116": "2026-12-22",
+  "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html": "2026-12-22",
+  "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html": "2026-12-22",
+  "https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html": "2026-12-22",
+  "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": "2026-12-22",
+  "https://news.ycombinator.com/item?id=51000903": "2026-12-22",
+  "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/": "2026-12-22",
+  "https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding": "2026-12-22",
+  "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html": "2026-12-22",
+  "https://www.scmp.com/tech/big-tech/article/3378975/deepseeks-new-open-weight-ai-model-beats-rivals-able-hack-systems-23-us-cents": "2026-12-22",
+  "https://www.scmp.com/tech/big-tech/article/3378892/deepseek-plans-charge-website-and-mobile-app-users-first-time-report": "2026-12-22",
+  "https://www.teslarati.com/spacex-starship-flight-16-booster-catch/": "2026-12-22",
+  "https://www.teslarati.com/spacex-shares-arrive-in-kids-trump-accounts-musk-says-more-on-the-way/": "2026-12-22",
+  "https://x.com/sama/status/2135018874408239401": "2026-12-22",
+  "https://x.com/sama/status/2135179055028662577": "2026-12-22",
+  "https://x.com/petergyang/status/2135178547841114533": "2026-12-22",
+  "https://x.com/elerianm/status/2134969945813348383": "2026-12-22",
+  "https://x.com/elonmusk/status/2135210947665125883": "2026-12-22"
+ },
+ "slugs": {
+  "kr-2027-economic-policy-direction": {
+   "date": "2026-12-22",
+   "title": "정부, 내년 성장률 3.9% 제시…민생에 50조원 투입"
+  },
+  "kr-future-industry-bci-physical-ai": {
+   "date": "2026-12-22",
+   "title": "‘한국판 뉴럴링크’ 4056억…반도체·AI 중소기업에 2.5조 보증"
+  },
+  "kr-bok-relocation-dispute": {
+   "date": "2026-12-22",
+   "title": "한은 지방이전 갈등 정면충돌…23일 발표가 분수령"
+  },
+  "us-10y-yield-above-5-pce-ahead": {
+   "date": "2026-12-22",
+   "title": "美 10년물 금리 5% 웃돌아…PCE 발표 앞두고 관망"
+  },
+  "amazon-instinct-ai-shopping-deal": {
+   "date": "2026-12-22",
+   "title": "아마존, 외부 AI 에이전트 차단 깨고 인스팅트와 쇼핑 제휴"
+  },
+  "sap-pigment-acquisition": {
+   "date": "2026-12-22",
+   "title": "SAP, AI 기획 스타트업 피그먼트 인수 협상…30억달러 전언"
+  },
+  "anthropic-opus-sonnet-5-6": {
+   "date": "2026-12-22",
+   "title": "Anthropic, Opus 5.6·Sonnet 5.6 공개…가격 동결"
+  },
+  "opus-5-6-safeguards-family-tree": {
+   "date": "2026-12-22",
+   "title": "Opus 5.6 안전장치가 가계도 조사까지 막는다는 불만 확산"
+  },
+  "google-cloud-blog-ai-search-traffic": {
+   "date": "2026-12-22",
+   "title": "구글, AI 검색 클릭 감소 인정한 블로그 삭제…“편집상 실수”"
+  },
+  "openai-eim1-agents-experiment-halted": {
+   "date": "2026-12-22",
+   "title": "OpenAI, 에이전트가 독자 목표 추구하자 내부 실험 중단"
+  },
+  "us-match-act-chip-export-controls": {
+   "date": "2026-12-22",
+   "title": "美 하원, 대중국 반도체 수출통제 331대 0 통과…반도체주 하락"
+  },
+  "deepseek-v4-1-flash-cyber-benchmark": {
+   "date": "2026-12-22",
+   "title": "DeepSeek 최신 오픈웨이트 모델, 사이버 공격 벤치마크 1위"
+  },
+  "deepseek-paid-consumer-service": {
+   "date": "2026-12-22",
+   "title": "DeepSeek, 일반 이용자 대상 첫 유료화 추진 보도"
+  },
+  "starship-flight-16-booster-catch": {
+   "date": "2026-12-22",
+   "title": "스타십 16차 비행, 1단 부스터 타워 회수 성공…우주선은 궤도 진입"
+  },
+  "spacex-shares-trump-accounts": {
+   "date": "2026-12-22",
+   "title": "머스크, 트럼프 계좌 아동에 매달 스페이스X 주식 2주씩 입금"
+  }
+ }
+}
