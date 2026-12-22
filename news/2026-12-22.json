@@ -1,0 +1,303 @@
+{
+ "date": "2026-12-22",
+ "generated_at": "2026-12-22 20:00 KST",
+ "brief": [
+  "Anthropic이 Claude Opus 5.6·Sonnet 5.6을 같은 가격에 내놨지만, 사이버 보안 등 분야에 안전장치(분류기)가 붙어 개발자 커뮤니티에서 오탐 불만과 이탈 논의가 이어졌다.",
+  "미 하원이 AI 칩 대중국 수출통제 패키지를 331-0으로 통과시켜 대통령 서명만 남았고, ASML·엔비디아 등 반도체주가 하락했다.",
+  "스페이스X가 스타십 16차 비행에서 V3 부스터 첫 발사탑 회수에 성공했고, 상단 우주선 회수는 22일 예정이다."
+ ],
+ "sections": [
+  {
+   "key": "kr",
+   "title": "국내 경제",
+   "keywords": [
+    "성장률",
+    "국고채",
+    "정책금융"
+   ],
+   "items": []
+  },
+  {
+   "key": "global",
+   "title": "글로벌 경제",
+   "keywords": [
+    "수출통제",
+    "미 국채금리",
+    "연준",
+    "SAP"
+   ],
+   "items": [
+    {
+     "slug": "us-ai-chip-export-controls-match-act-2026-12",
+     "type": "news",
+     "score": 9,
+     "title": "미 하원, AI 칩 수출통제 강화안 331-0 통과…반도체주 하락",
+     "summary": "미 하원이 21일 AI 칩 수출통제 패키지를 331-0으로 통과시켜 트럼프 대통령에게 넘겼다. MATCH Act는 중국의 AI 칩 개발을 늦추려는 법으로, 동맹국에도 수출통제 강화를 요구할 수 있고 ASML의 중국 내 일부 제품·서비스 판매를 제한한다. 시간외 거래에서 엔비디아와 AMD가 각각 4.3% 하락했고, 아시아·유럽에서는 SK하이닉스 5.2%, 삼성전자 3.6%, ASML 2.96%, TSMC 2.28% 내렸다.",
+     "why": "반도체 업종에 대한 불확실성이 커져 반도체 비중이 큰 개인 투자 포트폴리오는 변동성에 노출된다. 또 중국이 보복에 나설 가능성이 있어(해석) 환율과 수출주 흐름도 함께 봐야 한다.",
+     "source": "CNBC",
+     "published": "12/22 18:50",
+     "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html"
+    },
+    {
+     "slug": "us-10y-yield-above-5-pce-2026-12",
+     "type": "news",
+     "score": 7,
+     "title": "미 10년물 금리 5% 위 유지…PCE 발표 앞두고 1월 인상 85% 반영",
+     "summary": "22일 미 국채 금리는 연휴 주간 속에 큰 변동이 없었고 10년물은 5%를 약간 웃돌았다. 30년물은 5.393%, 2년물은 4.854%다. 수요일 발표될 11월 PCE를 앞두고 CME FedWatch는 1월 25bp 인상 확률을 85%로 반영했고, 인상 시 기준금리 범위는 4.25~4.5%가 된다.",
+     "why": "금리 인하가 아닌 인상 국면이라 차입 비용이 높게 유지된다. 고객사인 중소 사업자의 광고·홈페이지 예산이 줄 수 있는 환경이고, 달러 강세 압력은 원화 자산에 부담이다(해석).",
+     "source": "CNBC",
+     "published": "12/22 17:42",
+     "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html"
+    },
+    {
+     "slug": "sap-pigment-acquisition-2026-12",
+     "type": "news",
+     "score": 6,
+     "title": "SAP, AI 기획 소프트웨어 피그먼트 인수 협상…약 30억 달러",
+     "summary": "SAP가 파리 기반 비즈니스 플래닝 스타트업 피그먼트 인수를 위한 독점 협상에 들어갔다. 관계자는 가격을 30억 달러로 전했으며 공식 공개된 조건은 없다. 인수가 성사되면 2019년 퀄트릭스(80억 달러) 이후 최대 규모이고, 마감은 2027년 상반기로 예상된다. SAP 주가는 올해 약 9% 하락했다.",
+     "why": "기존 소프트웨어 대기업이 AI 기능을 인수로 사 오는 흐름이다. 고객사가 쓰는 업무 도구에도 AI가 빠르게 탑재된다는 신호로 읽을 수 있다(해석).",
+     "source": "CNBC",
+     "published": "12/22 17:03",
+     "url": "https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html"
+    }
+   ]
+  },
+  {
+   "key": "ai",
+   "title": "AI",
+   "keywords": [
+    "Claude 5.6",
+    "안전장치",
+    "GPT-6.2 Cyber",
+    "AI 검색 트래픽"
+   ],
+   "items": [
+    {
+     "slug": "anthropic-claude-5-6-launch-2026-12",
+     "type": "official",
+     "score": 9,
+     "title": "Anthropic, Claude Opus 5.6·Sonnet 5.6 출시…가격 동결, 안전장치 확대",
+     "summary": "Anthropic이 21일 Opus 5.6과 Sonnet 5.6을 공개했다. API 가격은 Opus 입력 100만 토큰당 4달러·출력 20달러, Sonnet 2달러·10달러로 이전 모델과 같다. Sonnet 5.6은 claude.ai 무료 플랜 기본 모델이 됐다. 생물학·사이버보안·암호학과 LLM 사전학습 연구 일부를 겨냥한 분류기가 추가되어, 차단된 요청은 Opus 5.5·Sonnet 5.5 같은 이전 모델로 넘겨지는 경우가 많다.",
+     "why": "가격이 그대로라 AI 도구 원가는 변하지 않지만, 보안 관련 작업은 막힐 수 있다. 고객사 사이트 보안 점검 같은 업무에 쓸 때는 대체 도구를 같이 준비해야 한다.",
+     "source": "Anthropic",
+     "published": "12/21 09:00",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+     "slug": "claude-xss-audit-defense-access-2026-12",
+     "type": "community",
+     "score": 7,
+     "title": "자기 사이트 XSS 점검도 막힌다…Claude 안전장치 오탐 논란",
+     "summary": "자기 웹사이트의 보안 감사를 맡겼더니 Claude가 XSS 검토를 멈췄다는 사례가 HN에서 화제가 됐다. 댓글에는 메모리 디버깅, 코어 덤프, 라우터 펌웨어 같은 평범한 작업에서도 오탐이 났다는 보고가 이어졌다. 일부 이용자는 DeepSeek, GLM, Kimi, Gemini나 로컬 모델로 옮기거나 구독을 해지하겠다고 밝혔다.",
+     "why": "모델 한 곳에 의존하면 정책 변경에 업무가 멈출 수 있다. 홈페이지 제작·점검에 쓰는 AI 도구는 두세 가지를 병행하는 편이 안전하다(해석).",
+     "source": "Hacker News · 641↑ 163댓글",
+     "published": "12/22 15:05",
+     "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
+    },
+    {
+     "slug": "openai-gpt-6-2-cyber-2026-12",
+     "type": "official",
+     "score": 7,
+     "title": "OpenAI, 사이버보안 특화 GPT-6.2 Cyber를 선별 고객에 공개",
+     "summary": "OpenAI가 취약점 연구와 바이너리 리버스 엔지니어링용 모델 GPT-6.2 Cyber를 Daybreak Red 고객 일부에게 제공한다. ExploitBench Plus에서 82.7%로 Gemini Titanium(63.5%)과 Mythos 5.2(36.5%)를 앞섰다고 밝혔다. Daybreak Red 전체 고객은 거절이 줄어든 GPT-6.3 Astra를 쓸 수 있다.",
+     "why": "Anthropic이 보안 작업을 제한하는 동안 OpenAI는 인증된 고객에게 더 열어 주는 방향이다. 보안 점검을 상품으로 파는 경우 어느 쪽 모델을 쓸 수 있는지가 경쟁력이 된다(해석).",
+     "source": "OpenAI",
+     "published": "12/21 09:00",
+     "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+    },
+    {
+     "slug": "google-deleted-blog-ai-search-traffic-2026-12",
+     "type": "news",
+     "score": 8,
+     "title": "구글, AI 검색 클릭 감소 언급한 블로그 삭제…\"편집상 실수\"",
+     "summary": "구글이 \"원문 출처로 넘어가는 사람이 훨씬 줄었다\"는 내용의 구글 클라우드 블로그 글을 삭제하고 편집상 실수라고 밝혔다. 구글은 글이 너무 넓게 쓰였고 검색팀의 공식 안내를 반영하지 않았다고 설명했다. 글은 AI 크롤러에 텍스트만 줄이 버전을 제공하는 클라우드 CDN 활용을 제안하는 마케팅 성격이었다. 펜스키 미디어의 소송은 9월 30일 기각됐고 항소 중이다.",
+     "why": "구글 스스로 공식 입장은 번복했어도 AI 검색 때문에 클릭이 줄었다는 주장은 업계에서 이어진다. 고객사에는 클릭 수보다 AI 답변에 인용되는 것을 목표로 제안하는 근거가 된다(해석).",
+     "source": "TechCrunch",
+     "published": "12/22 05:14",
+     "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/"
+    }
+   ]
+  },
+  {
+   "key": "china",
+   "title": "중국",
+   "keywords": [
+    "Kimi K3.2 Flash",
+    "저가 모델",
+    "국산 칩"
+   ],
+   "items": [
+    {
+     "slug": "kimi-k3-2-flash-2026-12",
+     "type": "community",
+     "score": 7,
+     "title": "문샷, 100만 토큰 저가 모델 Kimi K3.2 Flash 공개",
+     "summary": "Kimi가 첫 Flash 모델 K3.2 Flash를 공개했다. 100만 토큰 컨텍스트와 이미지·영상 입력을 지원하고, API 요금은 100만 토큰당 입력 0.30달러, 출력 1.20달러다. 자체 평가에서 AutomationBench-AA 76.0으로 DeepSeek-V4.1-Flash(75.8)와 비슷하고 고난도 작업은 K3.1 Pro가 더 낫다. 화웨이 Ascend 등 중국산 칩에서 품질 손실 없이 돌도록 최적화됐다.",
+     "why": "최상위 모델과 성능 차이는 남아 있지만 가격이 크게 낮아 반복 업무 자동화의 원가를 낮출 수 있다. 미국의 칩 수출통제가 강화되는 가운데 중국산 칩 최적화는 의미가 있다(해석).",
+     "source": "GeekNews",
+     "published": "12/22 13:38",
+     "url": "https://news.hada.io/topic?id=39485&utm_source=geeknews&utm_medium=rss&utm_campaign=news"
+    }
+   ]
+  },
+  {
+   "key": "physical",
+   "title": "피지컬 AI",
+   "keywords": [],
+   "items": []
+  },
+  {
+   "key": "musk",
+   "title": "머스크",
+   "keywords": [
+    "스타십 16차 비행",
+    "부스터 회수",
+    "스타링크 V3"
+   ],
+   "items": [
+    {
+     "slug": "starship-flight-16-booster-catch-2026-12",
+     "type": "news",
+     "score": 8,
+     "title": "스타십 16차 비행, V3 부스터 첫 발사탑 회수 성공",
+     "summary": "스페이스X가 21일 오후 1시 14분(태평양시) 스타십을 발사하고 약 6.5분 뒤 슈퍼헤비 부스터 B23을 발사탑 팔로 잡았다. 2025년 3월 8차 비행 이후 첫 부스터 회수이자 V3 부스터로는 처음이다. 상단 Ship 43은 궤도에 올라 스타링크 V3 위성 24기 배치에 들어갔고, 상단 회수는 발사 약 22.5시간 뒤 시도한다. 재진입·착륙 시스템이 정상일 때만 진행한다.",
+     "why": "재사용 발사 비용 절감과 스타링크 V3 확장 속도에 직결되는 성과다. 상단까지 회수되면 완전 재사용에 한 걸음 가까워진다(해석).",
+     "source": "Teslarati",
+     "published": "12/22 07:11",
+     "url": "https://www.teslarati.com/spacex-starship-flight-16-booster-catch/"
+    }
+   ]
+  }
+ ],
+ "voices": [
+  {
+   "person": "샘 올트먼",
+   "role": "OpenAI CEO",
+   "section": "ai",
+   "quote": "매우, 매우 유능한 새 모델입니다. 우리는 사람들이 최첨단 AI로 세상을 앞으로 나아가게 하도록 돕고 싶고, 이 모델은 이제 과학적 발견과 여러 종류의 발명을 도울 수 있습니다. 이 프로그램에서 얻은 것을 바탕으로 모두가 쓸 수 있는 모델을 가능한 한 빠르고 안전하게 발전시키겠습니다.",
+   "original": "A very, very capable new model.\n\nWe want to empower people to drive the world forward with frontier AI; it can now help with scientific discovery and many kinds of invention.\n\nWe will use what we learn from this program to advance the models we make available to everyone as quickly and safely as we can.",
+   "context": "OpenAI가 선별 고객에게 새 모델을 먼저 공개하는 프로그램을 소개하며 한 발언.",
+   "source": "X",
+   "date": "12/21",
+   "url": "https://x.com/sama/status/2135018874408239401"
+  },
+  {
+   "person": "피터 양",
+   "role": "AI 실무 크리에이터",
+   "section": "ai",
+   "quote": "누구나 개인용 앱을 만들고 훌륭한 오픈소스 도구를 내놓을 수 있게 된 점은 좋습니다. 하지만 혼자 일하거나 자금이 적은 팀이 순수 소프트웨어로 진짜 사업을 만들기는 그 어느 때보다 어려워졌다고 생각합니다.",
+   "original": "I love that everyone can spin up personal apps now and ship amazing open source tools (and yes, 3D demos).\n\nBut I think it's harder than ever now to build a real business from pure software if you're a solo builder or bootstrapped team.",
+   "context": "AI로 앱 제작이 쉬워진 상황에서 1인·소규모 팀의 소프트웨어 사업성에 대해 한 발언.",
+   "source": "X",
+   "date": "12/22",
+   "url": "https://x.com/petergyang/status/2135178547841114533"
+  },
+  {
+   "person": "사이먼 윌리슨",
+   "role": "개발자·AI 실무 블로거",
+   "section": "ai",
+   "quote": "Claude Opus·Sonnet 5.6 리뷰: Opus는 영상 제작에서 GPT-6.3 Astra를 따라잡은 것 같고 펠리컨은 훌륭하지만, 새 모델은 Anthropic의 새 이용 정책에 가려졌습니다.",
+   "original": "My review of Claude Opus and Sonnet 5.6 - Opus seems to have caught up with GPT-6.3 Astra on video creation, the pelicans are great, but the new models are overshadowed by Anthropic's new usage policies",
+   "context": "Claude 5.6 출시 직후 올린 리뷰 소개 글.",
+   "source": "X",
+   "date": "12/22",
+   "url": "https://x.com/simonw/status/2135160944611459135"
+  },
+  {
+   "person": "일론 머스크",
+   "role": "테슬라·스페이스X CEO",
+   "section": "musk",
+   "quote": "스타십 탑재 용량과 스타링크 위성 대역폭이 모두 늘면 2028년에는 비행 한 번당 약 100Tb에 이를 것입니다.",
+   "original": "Increases in both Starship payload capacity and Starlink satellite bandwidth will take this to ~100Tb/flight in 2028",
+   "context": "스타링크 V3 위성을 실은 스타십 비행의 통신 용량 전망에 대한 발언.",
+   "source": "X",
+   "date": "12/22",
+   "url": "https://x.com/elonmusk/status/2135210947665125883"
+  },
+  {
+   "person": "데미스 허사비스",
+   "role": "Google DeepMind CEO",
+   "section": "ai",
+   "quote": "올해의 발전 속도는 놀라웠습니다. 최첨단 모델, 과학, 보안·안전 분야에서 한 해 동안 이룬 돌파구를 돌아보면 믿기 어려울 정도입니다.",
+   "original": "The pace of progress this year has been astounding. It’s incredible to reflect on how many breakthroughs we’ve made in one year with our frontier models, science, security & safety work.",
+   "context": "연말을 맞아 구글 딥마인드의 한 해 성과를 돌아본 발언.",
+   "source": "X",
+   "date": "12/22",
+   "url": "https://x.com/demishassabis/status/2135155852067615217"
+  }
+ ],
+ "coverage": {
+  "한국은행 보도자료": "ok(0)",
+  "연합뉴스 경제": "ok(120)",
+  "한국은행 경제통계": "ok(0)",
+  "전자신문": "ok(30)",
+  "매일경제": "ok(15)",
+  "CNBC Top News": "ok(29)",
+  "CNBC Economy": "ok(1)",
+  "OpenAI News": "ok(5)",
+  "Google DeepMind": "ok(0)",
+  "Anthropic News": "ok(3)",
+  "Bloomberg Markets": "ok(20)",
+  "TechCrunch AI": "ok(12)",
+  "Hugging Face Blog": "ok(2)",
+  "Google AI Blog": "ok(1)",
+  "한국경제": "failed",
+  "GeekNews": "ok(20)",
+  "SCMP Tech": "ok(6)",
+  "HackerNews": "ok(20)",
+  "NVIDIA Blog": "ok(0)",
+  "IEEE Spectrum Robotics": "ok(0)",
+  "GoogleNews[DeepSeek OR Qwen OR Kimi OR Moonshot OR ]": "ok(15, 원문변환 0)",
+  "GoogleNews[China economy OR ECB OR \"Bank of Japan\" ]": "ok(15, 원문변환 0)",
+  "GoogleNews[OpenAI OR Anthropic OR Gemini OR \"AI mod]": "ok(15, 원문변환 0)",
+  "GoogleNews[\"AI search\" OR \"AI Overviews\" OR \"AI Mod]": "ok(15, 원문변환 0)",
+  "GoogleNews[생성형 AI 기업 출시 OR AI 에이전트]": "ok(15, 원문변환 0)",
+  "GoogleNews[humanoid robot OR \"physical AI\" OR \"Figu]": "ok(15, 원문변환 0)",
+  "GoogleNews[Federal Reserve OR inflation OR \"Treasur]": "ok(15, 원문변환 0)",
+  "GoogleNews[중국 AI OR 딥시크 OR 알리바바 AI]": "ok(15, 원문변환 0)",
+  "YouTube 빌더조쉬킴": "ok(0)",
+  "Electrek": "ok(14)",
+  "YouTube Lenny's Podcast": "ok(0)",
+  "YouTube Peter Yang": "ok(2)",
+  "GoogleNews[휴머노이드 OR 피지컬 AI OR 로봇 레인보우로보틱스 OR 두산로보틱스]": "ok(15, 원문변환 0)",
+  "GoogleNews[Tesla OR SpaceX OR Starship OR Starlink ]": "ok(15, 원문변환 0)",
+  "GoogleNews[테슬라 OR 스페이스X OR 스타링크]": "ok(15, 원문변환 0)",
+  "Teslarati": "ok(6)",
+  "YouTube No Priors": "ok(0)",
+  "YouTube Dwarkesh Patel": "ok(0)",
+  "YouTube AI Explained": "ok(0)",
+  "YouTube Y Combinator": "ok(0)",
+  "YouTube Latent Space": "ok(1)",
+  "YouTube Lex Fridman": "ok(1)",
+  "YouTube All-In Podcast": "ok(0)",
+  "YouTube Bloomberg Podcasts (Odd Lots)": "ok(15)",
+  "YouTube EO Korea": "ok(1)",
+  "YouTube 삼프로TV": "ok(14)",
+  "YouTube 슈카월드": "ok(2)",
+  "YouTube Figure": "ok(0)",
+  "YouTube Unitree Robotics": "ok(0)",
+  "YouTube Boston Dynamics": "ok(0)",
+  "YouTube Tesla": "ok(0)",
+  "YouTube NASASpaceflight": "ok(3)",
+  "r/LocalLLaMA": "ok(3)",
+  "r/MachineLearning": "ok(0)",
+  "r/robotics": "ok(0)",
+  "r/economics": "ok(4)",
+  "@sama": "ok(2)",
+  "@DarioAmodei": "ok(0)",
+  "@demishassabis": "ok(1)",
+  "@satyanadella": "ok(0)",
+  "@mustafasuleyman": "ok(0)",
+  "@karpathy": "ok(0)",
+  "@ylecun": "ok(0)",
+  "@AndrewYNg": "ok(0)",
+  "@simonw": "ok(3)",
+  "@petergyang": "ok(5)",
+  "@DrJimFan": "ok(0)",
+  "@adcock_brett": "ok(1)",
+  "@elonmusk": "ok(4)",
+  "@NickTimiraos": "ok(0)",
+  "@elerianm": "ok(2)",
+  "@RayDalio": "ok(2)"
+ }
+}
