@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Morning Dashboard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#ffffff; --ink:#16181d; --sub:#5b6170; --mute:#9aa0ac;
+    --line:#e7e5df; --accent:#2f5bea; --accent-soft:#eaf0ff; --done:#1a9e6a;
+    --kr:#d9480f; --gl:#1c7ed6; --ai:#7048e8;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0f1115; --card:#171a21; --ink:#eef0f4; --sub:#a9afbc; --mute:#6c7383;
+      --line:#262a33; --accent:#6d8dff; --accent-soft:#1d2640; --done:#3ccf91; }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;background:var(--bg);color:var(--ink);
+    line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+  .date{font-size:14px;color:var(--sub);font-weight:500;letter-spacing:.02em}
+  h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:6px}
+  .progress{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:10px 20px 10px 10px}
+  .ring{width:48px;height:48px;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700}
+  .progress b{display:block;font-size:15px}
+  .progress small{color:var(--sub);font-size:12px}
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .card h2{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+  .card h2 small{font-size:12px;color:var(--mute);font-weight:500}
+  aside{position:sticky;top:24px}
+  @media (max-width:900px){aside{position:static}}
+  .block{padding:14px 0;border-top:1px dashed var(--line)}
+  .block:first-of-type{border-top:0;padding-top:0}
+  .block-label{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;margin-bottom:8px}
+  .item{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 -12px;border-radius:12px;cursor:pointer;user-select:none;transition:background .15s}
+  .item:hover{background:var(--accent-soft)}
+  .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex-shrink:0;display:grid;place-items:center;transition:all .2s}
+  .item.on .box{background:var(--done);border-color:var(--done)}
+  .item.on .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .item .txt{font-size:15px;font-weight:500;flex:1}
+  .item.on .txt{color:var(--mute);text-decoration:line-through}
+  .item .go{font-size:12px;color:var(--accent);text-decoration:none;font-weight:600}
+  .week{display:flex;gap:6px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .day{flex:1;text-align:center;font-size:11px;color:var(--mute)}
+  .day i{display:block;height:28px;border-radius:8px;background:var(--line);margin-bottom:4px;position:relative;overflow:hidden}
+  .day i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h,0%);background:var(--done);opacity:.85}
+  .day.today{color:var(--ink);font-weight:700}
+  .brief{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:28px;margin-bottom:20px}
+  .brief .lbl{font-size:12px;font-weight:700;opacity:.6;letter-spacing:.08em;margin-bottom:10px}
+  .brief ul{list-style:none;display:grid;gap:8px}
+  .brief li{font-size:16px;font-weight:500;padding-left:18px;position:relative}
+  .brief li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--sub);font:inherit;font-size:14px;font-weight:600;
+    padding:8px 16px;border-radius:999px;cursor:pointer}
+  .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  select{font:inherit;font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .sec{margin-bottom:20px}
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .sec-head h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .kw{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+  .kw span{font-size:12px;color:var(--sub);background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+  .news{padding:20px 0;border-top:1px solid var(--line)}
+  .news:first-of-type{border-top:0}
+  .news h4{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.45;margin-bottom:6px}
+  .news h4 a{text-decoration:none}
+  .news h4 a:hover{text-decoration:underline}
+  .news p{font-size:15px;color:var(--sub)}
+  .news .why{margin-top:10px;font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 14px;border-radius:10px}
+  .news .why b{color:var(--accent);margin-right:6px}
+  .news .src{margin-top:8px;font-size:12px;color:var(--mute)}
+  .empty{text-align:center;color:var(--sub);padding:60px 20px}
+  footer{text-align:center;color:var(--mute);font-size:12px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="date" id="today"></div>
+      <h1 id="greet">좋은 아침이에요</h1>
+    </div>
+    <div class="progress">
+      <div class="ring">
+        <svg width="48" height="48"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--line)" stroke-width="5"/>
+          <circle id="ringBar" cx="24" cy="24" r="20" fill="none" stroke="var(--done)" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" style="transition:stroke-dashoffset .4s"/></svg>
+        <span id="ringPct">0%</span>
+      </div>
+      <div><b id="progText">오늘의 루틴</b><small id="progSub"></small></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <aside class="card">
+      <h2>오늘의 루틴 <small>매일 자정 초기화</small></h2>
+      <div id="routine"></div>
+      <div class="week" id="week"></div>
+    </aside>
+
+    <main id="newsletter">
+      <div class="brief" id="brief" hidden>
+        <div class="lbl">TODAY IN 3 LINES</div>
+        <ul id="briefList"></ul>
+      </div>
+      <div class="toolbar">
+        <div class="tabs" id="tabs"></div>
+        <select id="archive" aria-label="지난 뉴스레터"></select>
+      </div>
+      <div id="sections"></div>
+    </main>
+  </div>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+(function(){
+  const KST = () => new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
+  const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const now = KST(), todayKey = ymd(now);
+  const W = ['일','월','화','수','목','금','토'];
+  document.getElementById('today').textContent = `${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일 ${W[now.getDay()]}요일`;
+  const h = now.getHours();
+  document.getElementById('greet').textContent = h<11?'좋은 아침이에요 ☀️':h<17?'오늘도 잘 해내고 있어요':h<22?'저녁 시간이에요 📚':'오늘 하루 마무리해요 🌙';
+  const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const bust = '?t='+Date.now();
+
+  /* ---------- 루틴 ---------- */
+  let allIds = [];
+  const load = k => { try{ return JSON.parse(localStorage.getItem('routine:'+k)||'{}'); }catch(e){ return {}; } };
+  function renderRoutine(cfg){
+    const state = load(todayKey);
+    const box = document.getElementById('routine');
+    box.innerHTML = cfg.blocks.map(b=>`<div class="block"><div class="block-label">${esc(b.icon||'')} ${esc(b.label)}</div>${
+      b.items.map(it=>{ allIds.push(it.id); return `<div class="item${state[it.id]?' on':''}" data-id="${esc(it.id)}">
+        <div class="box"></div><div class="txt">${esc(it.text)}</div>${it.link?`<a class="go" href="${esc(it.link)}">바로가기</a>`:''}</div>`;}).join('')
+    }</div>`).join('');
+    box.querySelectorAll('.item').forEach(el=>el.addEventListener('click',e=>{
+      if(e.target.closest('.go')) return;
+      const s = load(todayKey); s[el.dataset.id] = !s[el.dataset.id];
+      localStorage.setItem('routine:'+todayKey, JSON.stringify(s));
+      el.classList.toggle('on', s[el.dataset.id]); updateProgress();
+    }));
+    updateProgress();
+  }
+  function ratio(k){ const s = load(k); return allIds.length ? allIds.filter(i=>s[i]).length/allIds.length : 0; }
+  function updateProgress(){
+    const r = ratio(todayKey), done = Math.round(r*allIds.length);
+    document.getElementById('ringBar').style.strokeDashoffset = 125.66*(1-r);
+    document.getElementById('ringPct').textContent = Math.round(r*100)+'%';
+    document.getElementById('progText').textContent = r===1 ? '오늘 루틴 완료! 🎉' : '오늘의 루틴';
+    document.getElementById('progSub').textContent = `${allIds.length}개 중 ${done}개 완료`;
+    const wk = document.getElementById('week'); wk.innerHTML='';
+    for(let i=6;i>=0;i--){ const d = KST(); d.setDate(d.getDate()-i); const k = ymd(d);
+      wk.insertAdjacentHTML('beforeend',`<div class="day${i===0?' today':''}"><i style="--h:${Math.round(ratio(k)*100)}%"></i>${W[d.getDay()]}</div>`); }
+  }
+  fetch('routine.json'+bust).then(r=>r.json()).then(renderRoutine);
+
+  /* ---------- 뉴스레터 ---------- */
+  const COLORS = {kr:'var(--kr)', global:'var(--gl)', ai:'var(--ai)'};
+  let current = null, filter = 'all';
+  function renderNews(){
+    const secEl = document.getElementById('sections');
+    if(!current){ secEl.innerHTML = '<div class="card empty">아직 발행된 뉴스레터가 없어요.<br>매일 오전 7시에 자동으로 업데이트돼요.</div>'; return; }
+    const bl = current.brief||[];
+    document.getElementById('brief').hidden = !bl.length;
+    document.getElementById('briefList').innerHTML = bl.map(x=>`<li>${esc(x)}</li>`).join('');
+    const tabs = [{key:'all',title:'전체'}].concat(current.sections.map(s=>({key:s.key,title:s.title})));
+    document.getElementById('tabs').innerHTML = tabs.map(t=>`<button class="tab${t.key===filter?' on':''}" data-k="${esc(t.key)}">${esc(t.title)}</button>`).join('');
+    document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filter=b.dataset.k; renderNews();});
+    secEl.innerHTML = current.sections.filter(s=>filter==='all'||s.key===filter).map(s=>`
+      <section class="card sec">
+        <div class="sec-head"><span class="dot" style="background:${COLORS[s.key]||'var(--accent)'}"></span><h3>${esc(s.title)}</h3></div>
+        ${s.keywords&&s.keywords.length?`<div class="kw">${s.keywords.map(k=>`<span>#${esc(k)}</span>`).join('')}</div>`:''}
+        ${s.items.map(n=>`<article class="news">
+          <h4>${n.url?`<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>`:esc(n.title)}</h4>
+          <p>${esc(n.summary)}</p>
+          ${n.why?`<div class="why"><b>시사점</b>${esc(n.why)}</div>`:''}
+          <div class="src">${esc(n.source||'')}</div>
+        </article>`).join('')}
+      </section>`).join('');
+    document.getElementById('foot').textContent = `발행 ${current.date}${current.generated_at?' · 생성 '+current.generated_at:''}`;
+  }
+  function openIssue(date){
+    return fetch(`news/${date}.json`+bust).then(r=>r.json()).then(d=>{current=d; renderNews();});
+  }
+  fetch('news/index.json'+bust).then(r=>r.ok?r.json():{dates:[]}).catch(()=>({dates:[]})).then(idx=>{
+    const dates = (idx.dates||[]).slice().sort().reverse();
+    const sel = document.getElementById('archive');
+    sel.innerHTML = dates.length ? dates.map(d=>`<option value="${d}">${d}${d===todayKey?' (오늘)':''}</option>`).join('') : '<option>지난 호 없음</option>';
+    sel.onchange = ()=>openIssue(sel.value);
+    if(dates.length) openIssue(dates[0]); else renderNews();
+  });
+})();
+</script>
+</body>
+</html>
