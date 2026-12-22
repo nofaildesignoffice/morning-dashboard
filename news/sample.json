@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23 07:04 KST",
+  "brief": [
+    "[예시] 한국은행이 기준금리를 동결하고 내년 상반기 인하 가능성을 열어뒀다.",
+    "[예시] 미국 대형 AI 기업이 새 추론 모델을 공개하며 가격을 절반으로 낮췄다.",
+    "[예시] 중국 오픈소스 모델이 코딩 벤치마크에서 상위권에 올라 비용 경쟁이 거세졌다."
+  ],
+  "sections": [
+    { "key": "kr", "title": "국내 경제", "keywords": ["기준금리", "환율", "코스피"],
+      "items": [
+        { "type": "official", "title": "[예시] 한은, 기준금리 동결… 상반기 인하 시사", "summary": "시안 확인용 예시 문장이다. 실제 발행본에는 숫자·주체·시점이 들어간 2~3문장 요약이 들어간다.", "why": "대출 금리 하락이 늦어지면 고객사 대표들의 광고·리뉴얼 예산 집행도 보수적으로 바뀐다.", "source": "한국은행 보도자료", "published": "12/22 10:30", "url": "" },
+        { "type": "news", "title": "[예시] 원·달러 환율 1,4xx원대 마감", "summary": "시안 확인용 예시 문장이다. 실제 발행본에는 원문 기사 링크가 함께 붙는다.", "why": "해외 결제 비중이 큰 SaaS·광고비 원가가 그만큼 오른다.", "source": "연합인포맥스", "published": "12/22 15:40", "url": "" }
+      ] },
+    { "key": "global", "title": "해외 경제", "keywords": ["연준", "국채금리"],
+      "items": [
+        { "type": "news", "title": "[예시] 미 국채 10년물 금리 하락, 기술주 반등", "summary": "시안 확인용 예시 문장이다.", "why": "성장주 밸류에이션 회복은 AI 인프라 투자 지속 신호로 읽힌다.", "source": "Reuters", "published": "12/22 (현지)", "url": "" }
+      ] },
+    { "key": "ai", "title": "AI", "keywords": ["추론 모델", "AI 검색", "에이전트"],
+      "items": [
+        { "type": "official", "title": "[예시] 새 추론 모델 공개, API 가격 50% 인하", "summary": "시안 확인용 예시 문장이다.", "why": "AI 활용 단가가 내려가면 콘텐츠·상세페이지 자동화의 원가 구조가 바뀐다.", "source": "공식 블로그", "published": "12/22", "url": "" },
+        { "type": "community", "title": "[예시] r/LocalLLaMA: 로컬 모델 실사용 후기 화제", "summary": "시안 확인용 예시 문장이다. 커뮤니티 화제는 추천 수·댓글 반응을 함께 적는다.", "why": "현업 개발자 반응은 공식 벤치마크보다 실제 품질을 빠르게 보여준다.", "source": "Reddit r/LocalLLaMA · 1.2k↑", "published": "12/22", "url": "" },
+        { "type": "video", "title": "[예시] 빌더조쉬킴: 에이전트 실무 적용 사례", "summary": "시안 확인용 예시 문장이다.", "why": "노페일 내부 자동화에 바로 가져다 쓸 수 있는 방식이다.", "source": "YouTube 빌더조쉬킴", "published": "12/21", "url": "" }
+      ] },
+    { "key": "china", "title": "중국 AI", "keywords": ["오픈소스", "DeepSeek"],
+      "items": [
+        { "type": "official", "title": "[예시] 중국 오픈소스 모델, 코딩 벤치마크 상위권", "summary": "시안 확인용 예시 문장이다.", "why": "저가 고성능 모델이 늘수록 AI 기능의 가격 경쟁이 심해진다.", "source": "Hugging Face", "published": "12/22", "url": "" }
+      ] },
+    { "key": "physical", "title": "피지컬 AI", "keywords": ["휴머노이드", "로봇 파운데이션 모델"],
+      "items": [
+        { "type": "video", "title": "[예시] 휴머노이드 물류 현장 시연 공개", "summary": "시안 확인용 예시 문장이다.", "why": "제조·물류 고객사의 자동화 투자 우선순위가 바뀔 수 있다.", "source": "기업 공식 유튜브", "published": "12/21", "url": "" }
+      ] },
+    { "key": "musk", "title": "테슬라·스페이스X", "keywords": ["FSD", "스타십"],
+      "items": [
+        { "type": "person", "title": "[예시] 머스크, 로보택시 확대 일정 언급", "summary": "시안 확인용 예시 문장이다.", "why": "자율주행 상용화 속도는 피지컬 AI 전반의 투자 심리를 좌우한다.", "source": "X @elonmusk (기사 인용)", "published": "12/22", "url": "" }
+      ] }
+  ],
+  "voices": [
+    { "person": "예시 인물 A", "role": "AI 기업 CEO", "quote": "[예시] 내년에는 에이전트가 실제 업무의 상당 부분을 맡게 될 것이다.", "original": "[sample] Agents will take on a large share of real work next year.", "context": "팟캐스트 인터뷰에서 에이전트 도입 속도를 묻는 질문에 답했다.", "source": "YouTube 팟캐스트", "date": "12/21", "url": "" },
+    { "person": "예시 인물 B", "role": "AI 연구자", "quote": "[예시] 벤치마크 점수보다 실제 사용 후기가 모델 품질을 더 잘 말해준다.", "original": "", "context": "X 게시물에서 최근 모델 경쟁을 평가했다.", "source": "X", "date": "12/22", "url": "" },
+    { "person": "예시 인물 C", "role": "로보틱스 기업 대표", "quote": "[예시] 휴머노이드는 2~3년 안에 공장 단위로 배치된다.", "original": "", "context": "제품 발표회 질의응답.", "source": "발표 영상", "date": "12/20", "url": "" }
+  ]
+}

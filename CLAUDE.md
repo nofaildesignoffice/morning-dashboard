@@ -1,42 +1,20 @@
-# Morning Dashboard — 뉴스레터 발행 규칙
+# Morning Dashboard (모닝 브리핑)
 
-이 repo는 GitHub Pages로 서비스되는 개인 아침 대시보드다.
-- `index.html`, `routine.json`은 **절대 수정하지 않는다.** (루틴은 사용자가 직접 관리)
-- 뉴스레터 작업은 `news/` 폴더만 건드린다.
+개인 아침 대시보드. GitHub Pages(main 브랜치)로 서비스된다. 매일 06:30 사용자 PC의 작업 스케줄러가 `pipeline/run.sh`를 실행한다.
 
-## 파일 규칙
-- 오늘(한국 시간, Asia/Seoul) 날짜로 `news/YYYY-MM-DD.json` 생성
-- `news/index.json`의 `dates` 배열에 오늘 날짜 추가(중복 금지, 내림차순 정렬)
-- 90일보다 오래된 날짜 파일은 삭제하고 index에서도 제거
+## 구조
+| 경로 | 역할 |
+|---|---|
+| `index.html` | 대시보드 UI(루틴 + 6개 분야 뉴스 + 리더 발언). `?sample=1`이면 news/sample.json 시안 |
+| `routine.json` | 사용자 루틴(사용자가 직접 관리, 편집 단계에서 수정 금지) |
+| `sources.json` | 수집 출처 정본(분야별 RSS·Google News 검색어·HN·유튜브·레딧·X 계정, 출처별 "왜 보는지", 분야별 cap) |
+| `pipeline/fetch.py` | 1단계 결정적 수집 → `work/<date>/candidates.json` |
+| `pipeline/social.mjs` | 2단계 에고라이트로 레딧·X 수집 → `work/<date>/social.json` |
+| `.claude/skills/morning-newsletter/` | 3단계 편집 스킬(선별·원문 확인·작성) → `work/<date>/draft.json` |
+| `pipeline/validate.py` | 4단계 검증(URL 조작·발언 조작·중복·cap) — 실패 시 발행 차단 |
+| `pipeline/publish.py` | 5단계 `news/<date>.json`, `news/index.json`, `state/seen.json`(14일 기억) 갱신 |
 
-## JSON 스키마 (news/YYYY-MM-DD.json)
-```json
-{
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23 07:03 KST",
-  "brief": ["오늘 꼭 알아야 할 핵심 3줄 (한 줄씩)", "...", "..."],
-  "sections": [
-    { "key": "kr", "title": "국내 경제", "keywords": ["금리","환율","반도체"],
-      "items": [
-        { "title": "기사 제목(간결하게 재작성)",
-          "summary": "2~3문장 요약. 숫자·주체·시점을 구체적으로.",
-          "why": "이게 왜 중요한지/사업·투자 관점 시사점 1문장",
-          "source": "언론사명",
-          "url": "https://원문기사링크" }
-      ]
-    },
-    { "key": "global", "title": "해외 경제", "keywords": [], "items": [] },
-    { "key": "ai", "title": "AI", "keywords": [], "items": [] }
-  ]
-}
-```
-
-## 작성 기준
-- 각 섹션 5~7건. 최근 24시간(최대 48시간) 이내 뉴스만.
-- 국내 경제: 금리·환율·증시·부동산·물가·정책·주요 기업/산업.
-- 해외 경제: 미국 연준·미 증시·중국·유럽·일본·원자재·지정학 이슈의 경제 영향.
-- AI: 주요 모델 출시, 빅테크·스타트업 동향, 투자, 규제, 실무 활용(마케팅·디자인·업무 자동화) 관련 소식.
-- 모든 항목은 실제로 검색해 확인한 원문 URL을 넣는다. 추측·지어낸 기사 금지.
-- 같은 사건 중복 금지. 어제 호(news/어제날짜.json)와 겹치는 뉴스는 새로운 진전이 있을 때만.
-- 문체: 한국어, 간결한 판단형("~다", "~했다"). 비유·과장 금지.
-- 유효한 JSON인지 반드시 검증(`python3 -m json.tool`)한 뒤 커밋.
+## 규칙
+- 편집 단계는 `work/<date>/draft.json`만 쓴다. `index.html`, `routine.json`, `sources.json`, `pipeline/`은 건드리지 않는다.
+- 모든 뉴스·발언 URL은 수집 단계에서 나온 URL 그대로여야 한다(validate.py가 강제).
+- 수동 실행: `bash pipeline/run.sh` (이미 발행된 날 다시 만들려면 `FORCE=1 bash pipeline/run.sh`).

@@ -1,0 +1,125 @@
+{
+  "_note": "뉴스레터 수집 출처 정본. why = 왜 보는지(선별 기준). type: official|news|community|video|person. 수정하면 다음 날 7시 발행부터 반영.",
+  "lookback_hours": 36,
+  "sections": {
+    "kr": {
+      "title": "국내 경제", "cap": 5,
+      "rss": [
+        {"name": "한국은행 보도자료", "url": "https://www.bok.or.kr/portal/bbs/B0000338/news.rss?menuNo=200761", "type": "official", "why": "금리·통화정책 1차 발표"},
+        {"name": "한국은행 경제통계", "url": "https://www.bok.or.kr/portal/bbs/P0000559/news.rss?menuNo=200690", "type": "official", "why": "물가·성장률 등 지표 원자료"},
+        {"name": "연합뉴스 경제", "url": "https://www.yna.co.kr/rss/economy.xml", "type": "news", "why": "속보성 높은 국내 경제 기본 피드"},
+        {"name": "한국경제", "url": "https://www.hankyung.com/feed/economy", "type": "news", "why": "기업·증시·정책 해설"},
+        {"name": "매일경제", "url": "https://www.mk.co.kr/rss/30100041/", "type": "news", "why": "경제 정책·부동산"},
+        {"name": "전자신문", "url": "https://rss.etnews.com/Section901.xml", "type": "news", "why": "IT·반도체·플랫폼 산업"}
+      ],
+      "gnews": []
+    },
+    "global": {
+      "title": "해외 경제", "cap": 5,
+      "rss": [
+        {"name": "Bloomberg Markets", "url": "https://feeds.bloomberg.com/markets/news.rss", "type": "news", "why": "글로벌 시장 핵심 헤드라인"},
+        {"name": "CNBC Top News", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "type": "news", "why": "미국 시장·기업 속보"},
+        {"name": "CNBC Economy", "url": "https://www.cnbc.com/id/20910258/device/rss/rss.html", "type": "news", "why": "미국 거시지표·연준"}
+      ],
+      "gnews": [
+        {"q": "Federal Reserve OR inflation OR \"Treasury yields\" OR tariffs", "lang": "en", "why": "연준·물가·금리·관세 흐름"},
+        {"q": "China economy OR ECB OR \"Bank of Japan\" OR oil prices", "lang": "en", "why": "중국·유럽·일본·원자재"}
+      ]
+    },
+    "ai": {
+      "title": "AI", "cap": 6,
+      "rss": [
+        {"name": "OpenAI News", "url": "https://openai.com/news/rss.xml", "type": "official", "why": "OpenAI 1차 발표"},
+        {"name": "Anthropic News", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", "type": "official", "why": "Anthropic 1차 발표(미러 피드)"},
+        {"name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml", "type": "official", "why": "DeepMind 연구·제품"},
+        {"name": "Google AI Blog", "url": "https://blog.google/technology/ai/rss/", "type": "official", "why": "Gemini·구글 검색 AI 변화(AEO 직결)"},
+        {"name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "type": "official", "why": "오픈소스 모델·도구"},
+        {"name": "TechCrunch AI", "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "type": "news", "why": "AI 스타트업·투자"},
+        {"name": "GeekNews", "url": "https://news.hada.io/rss/news", "type": "community", "why": "국내 개발자 커뮤니티가 고른 기술 화제"}
+      ],
+      "gnews": [
+        {"q": "OpenAI OR Anthropic OR Gemini OR \"AI model\" launch", "lang": "en", "why": "주요 모델 출시·빅테크 동향"},
+        {"q": "\"AI search\" OR \"AI Overviews\" OR \"AI Mode\" OR ChatGPT search", "lang": "en", "why": "AI 검색 변화 → 노페일 AEO/GEO 사업 직결"},
+        {"q": "생성형 AI 기업 출시 OR AI 에이전트", "lang": "ko", "why": "국내 AI 동향"}
+      ],
+      "hn": {"query": "AI OR LLM OR OpenAI OR Anthropic OR Claude OR GPT OR Gemini", "min_points": 150, "why": "개발자·업계 전문가가 주목한 AI 화제"}
+    },
+    "china": {
+      "title": "중국 AI", "cap": 4,
+      "rss": [
+        {"name": "SCMP Tech", "url": "https://www.scmp.com/rss/320663/feed", "type": "news", "why": "중국 테크 산업 영문 보도"}
+      ],
+      "gnews": [
+        {"q": "DeepSeek OR Qwen OR Kimi OR Moonshot OR Zhipu OR MiniMax OR \"ByteDance AI\" OR \"Baidu Ernie\"", "lang": "en", "why": "중국 AI 모델·기업"},
+        {"q": "중국 AI OR 딥시크 OR 알리바바 AI", "lang": "ko", "why": "국내 보도 관점의 중국 AI"}
+      ]
+    },
+    "physical": {
+      "title": "피지컬 AI", "cap": 4,
+      "rss": [
+        {"name": "NVIDIA Blog", "url": "https://blogs.nvidia.com/feed/", "type": "official", "why": "GR00T·Cosmos 등 로봇 플랫폼 발표"},
+        {"name": "IEEE Spectrum Robotics", "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss", "type": "news", "why": "검증된 로보틱스 전문 매체"}
+      ],
+      "gnews": [
+        {"q": "humanoid robot OR \"physical AI\" OR \"Figure AI\" OR Unitree OR \"Boston Dynamics\" OR \"Physical Intelligence\"", "lang": "en", "why": "휴머노이드·로봇 파운데이션 모델"},
+        {"q": "휴머노이드 OR 피지컬 AI OR 로봇 레인보우로보틱스 OR 두산로보틱스", "lang": "ko", "why": "국내 로봇 산업"}
+      ]
+    },
+    "musk": {
+      "title": "테슬라·스페이스X", "cap": 4,
+      "rss": [
+        {"name": "Teslarati", "url": "https://www.teslarati.com/feed/", "type": "news", "why": "테슬라·스페이스X 밀착 보도(우호 성향)"},
+        {"name": "Electrek", "url": "https://electrek.co/feed/", "type": "news", "why": "테슬라 비판적 시각(교차 확인용)"}
+      ],
+      "gnews": [
+        {"q": "Tesla OR SpaceX OR Starship OR Starlink OR Optimus OR robotaxi", "lang": "en", "why": "머스크 기업 주요 이슈"},
+        {"q": "테슬라 OR 스페이스X OR 스타링크", "lang": "ko", "why": "국내 보도·주가 영향"}
+      ]
+    }
+  },
+  "youtube": [
+    {"name": "빌더조쉬킴", "channel_id": "UCxj3eVTAv9KLdrowXcuCFDQ", "section": "ai", "why": "AI/LLM 동향 (콘텐츠 소스 목록 공유)"},
+    {"name": "Peter Yang", "channel_id": "UCnpBg7yqNauHtlNSpOl5-cg", "section": "ai", "why": "실무 AI 활용·전문가 인터뷰"},
+    {"name": "Lenny's Podcast", "channel_id": "UC6t1O76G0jYXOAoYCm153dA", "section": "ai", "why": "실리콘밸리 창업·프로덕트 리더 인터뷰"},
+    {"name": "Dwarkesh Patel", "channel_id": "UCXl4i9dYBrFOabk0xGmbkRA", "section": "ai", "why": "AI 연구소 수장 심층 인터뷰"},
+    {"name": "No Priors", "channel_id": "UCSI7h9hydQ40K5MJHnCrQvw", "section": "ai", "why": "AI 창업자·투자자 인터뷰"},
+    {"name": "Latent Space", "channel_id": "UCxBcwypKK-W3GHd_RZ9FZrQ", "section": "ai", "why": "AI 엔지니어링 현업"},
+    {"name": "AI Explained", "channel_id": "UCNJ1Ymd5yFuUPtn21xtRbbw", "section": "ai", "why": "신규 모델 검증 분석"},
+    {"name": "Lex Fridman", "channel_id": "UCSHZKyawb77ixDdsGog4iWA", "section": "ai", "why": "테크 리더 장편 인터뷰"},
+    {"name": "Y Combinator", "channel_id": "UCcefcZRL2oaA_uBNeo5UOWg", "section": "ai", "why": "AI 스타트업 트렌드"},
+    {"name": "All-In Podcast", "channel_id": "UCESLZhusAkFfsNsApnjF_Cg", "section": "global", "why": "실리콘밸리 투자자 시각의 경제·테크"},
+    {"name": "Bloomberg Podcasts (Odd Lots)", "channel_id": "UChF5O40UBqAc82I7-i5ig6A", "section": "global", "why": "거시경제 전문가 대담"},
+    {"name": "EO Korea", "channel_id": "UCQ2DWm5Md16Dc3xRwwhVE7Q", "section": "kr", "why": "국내 창업·IT 인터뷰 (콘텐츠 소스 목록 공유)"},
+    {"name": "삼프로TV", "channel_id": "UChlv4GSd7OQl3js-jkLOnFA", "section": "kr", "why": "국내 경제·증시 전문가 해설"},
+    {"name": "슈카월드", "channel_id": "UCsJ6RuBiTVWRX156FVbeaGg", "section": "kr", "why": "경제 이슈 대중 해설"},
+    {"name": "Figure", "channel_id": "UCYlq-KmwPjc1DtsGmthFqSQ", "section": "physical", "why": "휴머노이드 시연 1차 자료"},
+    {"name": "Unitree Robotics", "channel_id": "UCsMbp4V8oxzHCMdOUP-3oWw", "section": "physical", "why": "중국 휴머노이드 1차 자료"},
+    {"name": "Boston Dynamics", "channel_id": "UC7vVhkEfw4nOGp8TyDk7RcQ", "section": "physical", "why": "현대차 그룹 로봇 1차 자료"},
+    {"name": "Tesla", "channel_id": "UCNYsHP4pu0Vhx9pyb76LDzQ", "section": "musk", "why": "테슬라 공식 발표"},
+    {"name": "NASASpaceflight", "channel_id": "UCSUu1lih2RifWkKtDOJdsBA", "section": "musk", "why": "스타십 발사·개발 현황"}
+  ],
+  "reddit": [
+    {"sub": "LocalLLaMA", "section": "ai", "min_score": 300, "why": "오픈모델 실사용 반응(중국 모델 포함)"},
+    {"sub": "MachineLearning", "section": "ai", "min_score": 150, "why": "연구자 커뮤니티 화제"},
+    {"sub": "robotics", "section": "physical", "min_score": 100, "why": "로봇 현업 반응"},
+    {"sub": "economics", "section": "global", "min_score": 300, "why": "경제 기사 토론(관리 엄격)"}
+  ],
+  "x_accounts": [
+    {"handle": "sama", "name": "샘 올트먼", "role": "OpenAI CEO", "section": "ai"},
+    {"handle": "DarioAmodei", "name": "다리오 아모데이", "role": "Anthropic CEO", "section": "ai"},
+    {"handle": "demishassabis", "name": "데미스 허사비스", "role": "Google DeepMind CEO", "section": "ai"},
+    {"handle": "satyanadella", "name": "사티아 나델라", "role": "Microsoft CEO", "section": "ai"},
+    {"handle": "mustafasuleyman", "name": "무스타파 술레이만", "role": "Microsoft AI CEO", "section": "ai"},
+    {"handle": "karpathy", "name": "안드레이 카파시", "role": "AI 연구자", "section": "ai"},
+    {"handle": "ylecun", "name": "얀 르쿤", "role": "AI 연구자", "section": "ai"},
+    {"handle": "AndrewYNg", "name": "앤드루 응", "role": "DeepLearning.AI 창업자", "section": "ai"},
+    {"handle": "simonw", "name": "사이먼 윌리슨", "role": "개발자·AI 실무 블로거", "section": "ai"},
+    {"handle": "petergyang", "name": "피터 양", "role": "AI 실무 크리에이터", "section": "ai"},
+    {"handle": "DrJimFan", "name": "짐 판", "role": "NVIDIA 로봇 연구 총괄", "section": "physical"},
+    {"handle": "adcock_brett", "name": "브렛 애드콕", "role": "Figure AI CEO", "section": "physical"},
+    {"handle": "elonmusk", "name": "일론 머스크", "role": "테슬라·스페이스X CEO", "section": "musk"},
+    {"handle": "NickTimiraos", "name": "닉 티미라오스", "role": "WSJ 연준 담당 기자", "section": "global"},
+    {"handle": "elerianm", "name": "모하메드 엘에리언", "role": "경제학자", "section": "global"},
+    {"handle": "RayDalio", "name": "레이 달리오", "role": "브리지워터 창업자", "section": "global"}
+  ]
+}

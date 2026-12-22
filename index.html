@@ -4,203 +4,342 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Morning Dashboard</title>
+<title>모닝 브리핑</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:,">
 <style>
-  :root{
-    --bg:#f6f5f1; --card:#ffffff; --ink:#16181d; --sub:#5b6170; --mute:#9aa0ac;
-    --line:#e7e5df; --accent:#2f5bea; --accent-soft:#eaf0ff; --done:#1a9e6a;
-    --kr:#d9480f; --gl:#1c7ed6; --ai:#7048e8;
-    --radius:18px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#0f1115; --card:#171a21; --ink:#eef0f4; --sub:#a9afbc; --mute:#6c7383;
-      --line:#262a33; --accent:#6d8dff; --accent-soft:#1d2640; --done:#3ccf91; }
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;background:var(--bg);color:var(--ink);
-    line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
-  header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-  .date{font-size:14px;color:var(--sub);font-weight:500;letter-spacing:.02em}
-  h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:6px}
-  .progress{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
-    border-radius:999px;padding:10px 20px 10px 10px}
-  .ring{width:48px;height:48px;position:relative}
-  .ring svg{transform:rotate(-90deg)}
-  .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:700}
-  .progress b{display:block;font-size:15px}
-  .progress small{color:var(--sub);font-size:12px}
-  .grid{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
-  @media (max-width:900px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-  .card h2{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
-  .card h2 small{font-size:12px;color:var(--mute);font-weight:500}
-  aside{position:sticky;top:24px}
-  @media (max-width:900px){aside{position:static}}
-  .block{padding:14px 0;border-top:1px dashed var(--line)}
-  .block:first-of-type{border-top:0;padding-top:0}
-  .block-label{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.06em;margin-bottom:8px}
-  .item{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 -12px;border-radius:12px;cursor:pointer;user-select:none;transition:background .15s}
-  .item:hover{background:var(--accent-soft)}
-  .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex-shrink:0;display:grid;place-items:center;transition:all .2s}
-  .item.on .box{background:var(--done);border-color:var(--done)}
-  .item.on .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-  .item .txt{font-size:15px;font-weight:500;flex:1}
-  .item.on .txt{color:var(--mute);text-decoration:line-through}
-  .item .go{font-size:12px;color:var(--accent);text-decoration:none;font-weight:600}
-  .week{display:flex;gap:6px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-  .day{flex:1;text-align:center;font-size:11px;color:var(--mute)}
-  .day i{display:block;height:28px;border-radius:8px;background:var(--line);margin-bottom:4px;position:relative;overflow:hidden}
-  .day i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h,0%);background:var(--done);opacity:.85}
-  .day.today{color:var(--ink);font-weight:700}
-  .brief{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:28px;margin-bottom:20px}
-  .brief .lbl{font-size:12px;font-weight:700;opacity:.6;letter-spacing:.08em;margin-bottom:10px}
-  .brief ul{list-style:none;display:grid;gap:8px}
-  .brief li{font-size:16px;font-weight:500;padding-left:18px;position:relative}
-  .brief li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-  .tabs{display:flex;gap:6px;flex-wrap:wrap}
-  .tab{border:1px solid var(--line);background:var(--card);color:var(--sub);font:inherit;font-size:14px;font-weight:600;
-    padding:8px 16px;border-radius:999px;cursor:pointer}
-  .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  select{font:inherit;font-size:13px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-  .sec{margin-bottom:20px}
-  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
-  .dot{width:10px;height:10px;border-radius:50%}
-  .sec-head h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
-  .kw{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
-  .kw span{font-size:12px;color:var(--sub);background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
-  .news{padding:20px 0;border-top:1px solid var(--line)}
-  .news:first-of-type{border-top:0}
-  .news h4{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.45;margin-bottom:6px}
-  .news h4 a{text-decoration:none}
-  .news h4 a:hover{text-decoration:underline}
-  .news p{font-size:15px;color:var(--sub)}
-  .news .why{margin-top:10px;font-size:14px;background:var(--accent-soft);color:var(--ink);padding:10px 14px;border-radius:10px}
-  .news .why b{color:var(--accent);margin-right:6px}
-  .news .src{margin-top:8px;font-size:12px;color:var(--mute)}
-  .empty{text-align:center;color:var(--sub);padding:60px 20px}
-  footer{text-align:center;color:var(--mute);font-size:12px;margin-top:40px}
+:root{
+  --bg:#302D2B; --side:#2B2926; --surface:#46413E; --raised:#514A46; --line:#635C58;
+  --ink:#F4F1EB; --muted:#C8C0B8; --dim:#9C938B; --dark-ink:#2B2926;
+  --lime:#D8ED7B; --lavender:#B8A5EC; --coral:#F29A98;
+  --r-lg:17px; --r-md:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;
+  word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+
+/* ---------- sidebar ---------- */
+.sidebar{position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid #3d3936;display:flex;flex-direction:column;padding:32px 16px 24px}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:750;padding:0 4px;margin-bottom:34px;letter-spacing:-.5px}
+.brand-mark{width:36px;height:36px;background:var(--lime);color:var(--dark-ink);border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:16px}
+.nav{display:grid;gap:4px}
+.nav-group{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--dim);margin:18px 14px 6px}
+.nav a{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-radius:11px;color:#d6cfc8;font-size:15px;font-weight:500}
+.nav a:hover{background:#3a3633}
+.nav a.active{background:var(--lime);color:var(--dark-ink);font-weight:700}
+.nav a .cnt{font-size:12px;opacity:.7;font-weight:600}
+.side-bottom{margin-top:auto;border-top:1px solid #3d3936;padding:18px 6px 0;font-size:12.5px;color:var(--dim);line-height:1.7}
+.side-bottom b{color:var(--muted);font-weight:600}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:6px;vertical-align:1px}
+
+/* ---------- workspace ---------- */
+.workspace{padding:36px 40px 60px;max-width:1480px;width:100%}
+.topline{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+h1{font-size:32px;letter-spacing:-1px;line-height:1.3;font-weight:750}
+.sub{margin-top:6px;color:var(--muted);font-size:15px}
+.top-actions{display:flex;gap:10px;align-items:center}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+.sample-banner{background:rgba(242,154,152,.12);border:1px solid rgba(242,154,152,.35);color:#f7c3c1;border-radius:12px;padding:11px 16px;font-size:14px;margin-bottom:22px}
+
+.grid{display:grid;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+.card.plain{background:transparent}
+.lime{background:var(--lime);color:var(--dark-ink);border-color:var(--lime)}
+.lav{background:var(--lavender);color:var(--dark-ink);border-color:var(--lavender)}
+.label{font-size:14px;color:var(--muted);margin-bottom:12px}
+.lime .label,.lav .label{color:#4a4540}
+.value{font-size:30px;font-weight:750;letter-spacing:-1.2px;line-height:1.2}
+.value small{font-size:15px;font-weight:600;margin-left:3px;letter-spacing:0}
+.foot{font-size:13px;margin-top:10px;color:var(--muted)}
+.lime .foot,.lav .foot{color:#4a4540}
+.divider{border:0;border-top:1px solid #4a4542;margin:34px 0 30px}
+.sec-title{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.sec-title h2{font-size:22px;letter-spacing:-.5px;font-weight:750}
+.sec-title p{font-size:14px;color:var(--muted);margin-top:4px}
+
+/* hero row */
+.hero{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.stack{display:grid;gap:18px}
+.routine-card{display:flex;flex-direction:column}
+.routine-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.routine-head h3{font-size:20px;font-weight:750}
+.routine-head span{font-size:13px;color:var(--muted)}
+.prog-row{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:10px}
+.prog-row b{color:var(--lime);font-size:20px}
+.track{height:10px;background:#5f5853;border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--lime);border-radius:6px;transition:width .4s}
+.routine-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:20px}
+.r-item{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--raised);border-radius:11px;cursor:pointer;user-select:none;border:1px solid transparent;transition:border-color .15s}
+.r-item:hover{border-color:var(--line)}
+.r-box{width:20px;height:20px;border-radius:6px;border:2px solid #8a817a;flex-shrink:0;display:grid;place-items:center}
+.r-item.on .r-box{background:var(--lime);border-color:var(--lime)}
+.r-item.on .r-box::after{content:"";width:5px;height:10px;border:solid var(--dark-ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.r-txt{font-size:14.5px;font-weight:600;flex:1}
+.r-when{font-size:11.5px;color:var(--dim)}
+.r-item.on .r-txt{color:var(--dim);text-decoration:line-through}
+.week{display:flex;gap:6px;margin-top:auto;padding-top:18px}
+.day{flex:1;text-align:center;font-size:11px;color:var(--dim)}
+.day i{display:block;height:6px;border-radius:4px;background:#5f5853;margin-bottom:5px;overflow:hidden;position:relative}
+.day i::after{content:"";position:absolute;inset:0;width:var(--w,0%);background:var(--lime)}
+.day.today{color:var(--ink);font-weight:700}
+
+/* brief */
+.brief-row{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.brief{padding:30px}
+.brief ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:b;display:grid;gap:14px}
+.brief li{counter-increment:b;display:grid;grid-template-columns:30px 1fr;font-size:17px;font-weight:600;line-height:1.5;letter-spacing:-.2px}
+.brief li::before{content:counter(b);width:24px;height:24px;border-radius:7px;background:var(--dark-ink);color:var(--lavender);font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mini a{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:block;transition:background .15s}
+.mini a:hover{background:var(--raised)}
+.mini .m-t{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.mini .m-v{font-size:24px;font-weight:750;margin-top:6px;letter-spacing:-.5px}
+.mini .m-v small{font-size:13px;font-weight:600;color:var(--muted);margin-left:3px}
+.dot{width:8px;height:8px;border-radius:3px;display:inline-block}
+
+/* segmented tabs */
+.seg{display:flex;background:var(--side);border-radius:12px;padding:4px;margin-bottom:22px;overflow-x:auto}
+.seg button{flex:1;min-width:max-content;border:0;background:transparent;padding:11px 16px;border-radius:9px;font-size:14.5px;font-weight:600;color:var(--muted);cursor:pointer;min-height:44px}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--lime);color:var(--dark-ink)}
+
+/* news */
+.kw{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.kw span{font-size:12.5px;color:var(--muted);background:var(--side);padding:4px 11px;border-radius:7px;font-weight:600}
+.news-list{display:grid;gap:12px}
+.news{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px}
+.news h4{font-size:17.5px;font-weight:700;letter-spacing:-.3px;line-height:1.45}
+.news h4 a:hover{text-decoration:underline;text-underline-offset:3px}
+.news .meta{grid-column:2;grid-row:1;display:flex;gap:6px;align-items:flex-start}
+.pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--raised);color:var(--muted)}
+.pill.official{background:rgba(216,237,123,.15);color:var(--lime)}
+.pill.person{background:rgba(184,165,236,.18);color:var(--lavender)}
+.pill.community{background:rgba(242,154,152,.15);color:var(--coral)}
+.pill.video{background:rgba(242,154,152,.15);color:var(--coral)}
+.news p{grid-column:1/-1;color:#ddd6cf;font-size:15px;line-height:1.65}
+.why{grid-column:1/-1;margin-top:8px;background:var(--side);border-radius:11px;padding:12px 15px;font-size:14.5px;line-height:1.6;display:grid;grid-template-columns:auto 1fr;gap:10px}
+.why b{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.5px;padding-top:2px}
+.src{grid-column:1/-1;font-size:12.5px;color:var(--dim);margin-top:4px}
+.src a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+
+/* voices */
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.voice{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.voice .who{display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;border-radius:12px;background:var(--lavender);color:var(--dark-ink);display:grid;place-items:center;font-weight:800;font-size:15px;flex-shrink:0}
+.who b{display:block;font-size:15px}
+.who span{font-size:12.5px;color:var(--muted)}
+.quote{font-size:16px;font-weight:600;line-height:1.55;letter-spacing:-.2px;border-left:3px solid var(--lavender);padding-left:14px}
+.orig{font-size:13px;color:var(--dim);font-style:italic}
+.voice .ctx{font-size:14px;color:#ddd6cf}
+.voice .src{margin-top:auto}
+
+.empty{text-align:center;color:var(--muted);padding:60px 20px}
+.view{display:none}.view.show{display:block}
+
+@media (max-width:1100px){.hero,.brief-row{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;padding:16px}
+  .brand{margin-bottom:12px}
+  .nav{grid-auto-flow:column;overflow-x:auto;gap:6px}
+  .nav-group,.side-bottom{display:none}
+  .nav a{white-space:nowrap;padding:9px 13px}
+  .workspace{padding:24px 18px 50px}
+  .routine-list{grid-template-columns:1fr}
+  .news{grid-template-columns:1fr}.news .meta{grid-column:1;grid-row:auto}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <div class="date" id="today"></div>
-      <h1 id="greet">좋은 아침이에요</h1>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">M</span>모닝 브리핑</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-bottom">
+      <div><span class="status-dot"></span><b>매일 07:00 자동 발행</b></div>
+      <div id="genInfo">—</div>
     </div>
-    <div class="progress">
-      <div class="ring">
-        <svg width="48" height="48"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--line)" stroke-width="5"/>
-          <circle id="ringBar" cx="24" cy="24" r="20" fill="none" stroke="var(--done)" stroke-width="5" stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66" style="transition:stroke-dashoffset .4s"/></svg>
-        <span id="ringPct">0%</span>
+  </aside>
+
+  <main class="workspace">
+    <div class="topline">
+      <div>
+        <h1 id="pageTitle">오늘</h1>
+        <div class="sub" id="pageSub"></div>
       </div>
-      <div><b id="progText">오늘의 루틴</b><small id="progSub"></small></div>
+      <div class="top-actions">
+        <select id="archive" aria-label="발행일 선택"></select>
+      </div>
     </div>
-  </header>
+    <div class="sample-banner" id="sampleBanner" hidden>디자인 시안용 예시 데이터입니다. 실제 뉴스가 아닙니다.</div>
 
-  <div class="grid">
-    <aside class="card">
-      <h2>오늘의 루틴 <small>매일 자정 초기화</small></h2>
-      <div id="routine"></div>
-      <div class="week" id="week"></div>
-    </aside>
+    <!-- HOME -->
+    <section class="view" id="view-home">
+      <div class="grid hero">
+        <div class="card routine-card">
+          <div class="routine-head"><h3>오늘의 루틴</h3><span id="rDate"></span></div>
+          <div class="prog-row"><span>달성률</span><b id="rPct">0%</b></div>
+          <div class="track"><div class="fill" id="rFill" style="width:0"></div></div>
+          <div class="routine-list" id="routine"></div>
+          <div class="week" id="week"></div>
+        </div>
+        <div class="stack">
+          <div class="card lime"><div class="label">오늘 발행된 뉴스</div><div class="value" id="kNews">0<small>건</small></div><div class="foot" id="kNewsFoot">6개 분야</div></div>
+          <div class="card lav"><div class="label">루틴 연속 달성</div><div class="value" id="kStreak">0<small>일</small></div><div class="foot">전 항목 완료한 날 기준</div></div>
+        </div>
+      </div>
 
-    <main id="newsletter">
-      <div class="brief" id="brief" hidden>
-        <div class="lbl">TODAY IN 3 LINES</div>
-        <ul id="briefList"></ul>
+      <hr class="divider">
+      <div class="sec-title"><div><h2>오늘 꼭 알아야 할 3가지</h2><p>6개 분야에서 가장 중요한 흐름만 골랐어요.</p></div></div>
+      <div class="grid brief-row">
+        <div class="card lav brief"><div class="label">TODAY IN 3 LINES</div><ol id="brief"></ol></div>
+        <div class="mini" id="mini"></div>
       </div>
-      <div class="toolbar">
-        <div class="tabs" id="tabs"></div>
-        <select id="archive" aria-label="지난 뉴스레터"></select>
-      </div>
-      <div id="sections"></div>
-    </main>
-  </div>
-  <footer id="foot"></footer>
+
+      <hr class="divider">
+      <div class="sec-title"><div><h2>분야별 뉴스</h2><p id="secDesc">탭을 눌러 분야를 바꿀 수 있어요.</p></div></div>
+      <div class="seg" id="seg"></div>
+      <div id="homeNews"></div>
+    </section>
+
+    <!-- SECTION -->
+    <section class="view" id="view-section"><div id="secBody"></div></section>
+
+    <!-- VOICES -->
+    <section class="view" id="view-voices"><div class="voices" id="voices"></div></section>
+  </main>
 </div>
 
 <script>
 (function(){
+  const SECTIONS = [
+    {key:'kr',      title:'국내 경제',          color:'#D8ED7B', desc:'금리·환율·증시·부동산·정책·주요 기업'},
+    {key:'global',  title:'해외 경제',          color:'#B8A5EC', desc:'연준·미국 증시·중국·유럽·일본·원자재'},
+    {key:'ai',      title:'AI',                 color:'#F29A98', desc:'모델 출시·빅테크·투자·규제·AI 검색(AEO/GEO)'},
+    {key:'china',   title:'중국 AI',            color:'#E8C27A', desc:'DeepSeek·Qwen·Kimi·GLM·바이트댄스·바이두'},
+    {key:'physical',title:'피지컬 AI',          color:'#8FD3C1', desc:'휴머노이드·로보틱스·NVIDIA·Figure·Unitree'},
+    {key:'musk',    title:'테슬라·스페이스X',    color:'#C8C0B8', desc:'FSD·로보택시·옵티머스·스타십·스타링크'}
+  ];
+  const TYPE = {official:'공식 발표', news:'기사', person:'인물 발언', community:'커뮤니티', video:'영상'};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const KST = () => new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
   const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  const now = KST(), todayKey = ymd(now);
   const W = ['일','월','화','수','목','금','토'];
-  document.getElementById('today').textContent = `${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일 ${W[now.getDay()]}요일`;
-  const h = now.getHours();
-  document.getElementById('greet').textContent = h<11?'좋은 아침이에요 ☀️':h<17?'오늘도 잘 해내고 있어요':h<22?'저녁 시간이에요 📚':'오늘 하루 마무리해요 🌙';
-  const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const now = KST(), todayKey = ymd(now);
+  const fmtDate = s => { const d=new Date(s+'T00:00:00'); return `${d.getMonth()+1}월 ${d.getDate()}일 ${W[d.getDay()]}요일`; };
   const bust = '?t='+Date.now();
+  const SAMPLE = new URLSearchParams(location.search).has('sample');
+  let issue = null, homeTab = 'kr';
 
-  /* ---------- 루틴 ---------- */
-  let allIds = [];
-  const load = k => { try{ return JSON.parse(localStorage.getItem('routine:'+k)||'{}'); }catch(e){ return {}; } };
+  /* ---------- routine ---------- */
+  let ids = [];
+  const load = k => { try{return JSON.parse(localStorage.getItem('routine:'+k)||'{}')}catch(e){return {}} };
+  const ratio = k => { const s=load(k); return ids.length ? ids.filter(i=>s[i]).length/ids.length : 0; };
   function renderRoutine(cfg){
-    const state = load(todayKey);
-    const box = document.getElementById('routine');
-    box.innerHTML = cfg.blocks.map(b=>`<div class="block"><div class="block-label">${esc(b.icon||'')} ${esc(b.label)}</div>${
-      b.items.map(it=>{ allIds.push(it.id); return `<div class="item${state[it.id]?' on':''}" data-id="${esc(it.id)}">
-        <div class="box"></div><div class="txt">${esc(it.text)}</div>${it.link?`<a class="go" href="${esc(it.link)}">바로가기</a>`:''}</div>`;}).join('')
-    }</div>`).join('');
-    box.querySelectorAll('.item').forEach(el=>el.addEventListener('click',e=>{
-      if(e.target.closest('.go')) return;
-      const s = load(todayKey); s[el.dataset.id] = !s[el.dataset.id];
-      localStorage.setItem('routine:'+todayKey, JSON.stringify(s));
-      el.classList.toggle('on', s[el.dataset.id]); updateProgress();
-    }));
-    updateProgress();
+    ids = []; const s = load(todayKey);
+    $('routine').innerHTML = cfg.blocks.flatMap(b=>b.items.map(it=>{ ids.push(it.id);
+      return `<div class="r-item${s[it.id]?' on':''}" data-id="${esc(it.id)}"><span class="r-box"></span><span class="r-txt">${esc(it.text)}</span><span class="r-when">${esc(b.label)}</span></div>`; })).join('');
+    $('routine').querySelectorAll('.r-item').forEach(el=>el.onclick=()=>{
+      const st=load(todayKey); st[el.dataset.id]=!st[el.dataset.id];
+      localStorage.setItem('routine:'+todayKey,JSON.stringify(st)); el.classList.toggle('on',st[el.dataset.id]); updRoutine();
+    });
+    $('rDate').textContent = fmtDate(todayKey); updRoutine();
   }
-  function ratio(k){ const s = load(k); return allIds.length ? allIds.filter(i=>s[i]).length/allIds.length : 0; }
-  function updateProgress(){
-    const r = ratio(todayKey), done = Math.round(r*allIds.length);
-    document.getElementById('ringBar').style.strokeDashoffset = 125.66*(1-r);
-    document.getElementById('ringPct').textContent = Math.round(r*100)+'%';
-    document.getElementById('progText').textContent = r===1 ? '오늘 루틴 완료! 🎉' : '오늘의 루틴';
-    document.getElementById('progSub').textContent = `${allIds.length}개 중 ${done}개 완료`;
-    const wk = document.getElementById('week'); wk.innerHTML='';
-    for(let i=6;i>=0;i--){ const d = KST(); d.setDate(d.getDate()-i); const k = ymd(d);
-      wk.insertAdjacentHTML('beforeend',`<div class="day${i===0?' today':''}"><i style="--h:${Math.round(ratio(k)*100)}%"></i>${W[d.getDay()]}</div>`); }
+  function updRoutine(){
+    const r = ratio(todayKey);
+    $('rPct').textContent = Math.round(r*100)+'%'; $('rFill').style.width = (r*100)+'%';
+    let html=''; for(let i=6;i>=0;i--){const d=KST(); d.setDate(d.getDate()-i);
+      html+=`<div class="day${i===0?' today':''}"><i style="--w:${Math.round(ratio(ymd(d))*100)}%"></i>${W[d.getDay()]}</div>`;}
+    $('week').innerHTML = html;
+    let streak=0; for(let i=0;i<365;i++){const d=KST(); d.setDate(d.getDate()-i); const r=ratio(ymd(d));
+      if(r===1) streak++; else if(i===0) continue; else break;}
+    $('kStreak').innerHTML = `${streak}<small>일</small>`;
   }
   fetch('routine.json'+bust).then(r=>r.json()).then(renderRoutine);
 
-  /* ---------- 뉴스레터 ---------- */
-  const COLORS = {kr:'var(--kr)', global:'var(--gl)', ai:'var(--ai)'};
-  let current = null, filter = 'all';
-  function renderNews(){
-    const secEl = document.getElementById('sections');
-    if(!current){ secEl.innerHTML = '<div class="card empty">아직 발행된 뉴스레터가 없어요.<br>매일 오전 7시에 자동으로 업데이트돼요.</div>'; return; }
-    const bl = current.brief||[];
-    document.getElementById('brief').hidden = !bl.length;
-    document.getElementById('briefList').innerHTML = bl.map(x=>`<li>${esc(x)}</li>`).join('');
-    const tabs = [{key:'all',title:'전체'}].concat(current.sections.map(s=>({key:s.key,title:s.title})));
-    document.getElementById('tabs').innerHTML = tabs.map(t=>`<button class="tab${t.key===filter?' on':''}" data-k="${esc(t.key)}">${esc(t.title)}</button>`).join('');
-    document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filter=b.dataset.k; renderNews();});
-    secEl.innerHTML = current.sections.filter(s=>filter==='all'||s.key===filter).map(s=>`
-      <section class="card sec">
-        <div class="sec-head"><span class="dot" style="background:${COLORS[s.key]||'var(--accent)'}"></span><h3>${esc(s.title)}</h3></div>
-        ${s.keywords&&s.keywords.length?`<div class="kw">${s.keywords.map(k=>`<span>#${esc(k)}</span>`).join('')}</div>`:''}
-        ${s.items.map(n=>`<article class="news">
-          <h4>${n.url?`<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>`:esc(n.title)}</h4>
-          <p>${esc(n.summary)}</p>
-          ${n.why?`<div class="why"><b>시사점</b>${esc(n.why)}</div>`:''}
-          <div class="src">${esc(n.source||'')}</div>
-        </article>`).join('')}
-      </section>`).join('');
-    document.getElementById('foot').textContent = `발행 ${current.date}${current.generated_at?' · 생성 '+current.generated_at:''}`;
+  /* ---------- news render ---------- */
+  const sec = k => (issue?.sections||[]).find(s=>s.key===k) || {items:[],keywords:[]};
+  const newsCard = n => `<article class="news">
+      <h4>${n.url?`<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>`:esc(n.title)}</h4>
+      <div class="meta">${n.type?`<span class="pill ${esc(n.type)}">${esc(TYPE[n.type]||n.type)}</span>`:''}</div>
+      <p>${esc(n.summary)}</p>
+      ${n.why?`<div class="why"><b>시사점</b><span>${esc(n.why)}</span></div>`:''}
+      <div class="src">${esc(n.source||'')}${n.published?` · ${esc(n.published)}`:''}${n.url?` · <a href="${esc(n.url)}" target="_blank" rel="noopener">원문</a>`:''}</div>
+    </article>`;
+  const sectionBlock = k => { const s=sec(k);
+    if(!s.items.length) return '<div class="card empty">오늘은 이 분야에 다룰 만한 새 소식이 없어요.</div>';
+    return `${s.keywords?.length?`<div class="kw">${s.keywords.map(x=>`<span>#${esc(x)}</span>`).join('')}</div>`:''}<div class="news-list">${s.items.map(newsCard).join('')}</div>`; };
+  const voiceCard = v => `<div class="voice">
+      <div class="who"><span class="avatar">${esc((v.person||'?').trim().slice(0,1))}</span><div><b>${esc(v.person)}</b><span>${esc(v.role||'')}</span></div></div>
+      <div class="quote">“${esc(v.quote)}”</div>
+      ${v.original?`<div class="orig">${esc(v.original)}</div>`:''}
+      ${v.context?`<div class="ctx">${esc(v.context)}</div>`:''}
+      <div class="src">${esc(v.source||'')}${v.date?` · ${esc(v.date)}`:''}${v.url?` · <a href="${esc(v.url)}" target="_blank" rel="noopener">원문</a>`:''}</div>
+    </div>`;
+
+  function renderNav(){
+    const cnt = k => sec(k).items.length;
+    const vc = (issue?.voices||[]).length;
+    const total = SECTIONS.reduce((a,s)=>a+cnt(s.key),0);
+    $('nav').innerHTML = `<a href="#home" data-v="home">오늘</a>
+      <div class="nav-group">분야</div>
+      ${SECTIONS.map(s=>`<a href="#${s.key}" data-v="${s.key}">${s.title}<span class="cnt">${cnt(s.key)||''}</span></a>`).join('')}
+      <div class="nav-group">사람</div>
+      <a href="#voices" data-v="voices">리더 발언<span class="cnt">${vc||''}</span></a>`;
+    $('kNews').innerHTML = `${total}<small>건</small>`;
+    $('kNewsFoot').textContent = `${SECTIONS.filter(s=>cnt(s.key)).length}개 분야 · 리더 발언 ${vc}건`;
+    $('genInfo').textContent = issue ? `최근 발행 ${issue.generated_at||issue.date}` : '아직 발행 전';
   }
-  function openIssue(date){
-    return fetch(`news/${date}.json`+bust).then(r=>r.json()).then(d=>{current=d; renderNews();});
+
+  function renderHome(){
+    $('brief').innerHTML = (issue?.brief||[]).map(b=>`<li>${esc(b)}</li>`).join('') || '<li>아직 발행된 브리핑이 없어요.</li>';
+    $('mini').innerHTML = SECTIONS.map(s=>`<a href="#${s.key}"><div class="m-t"><span class="dot" style="background:${s.color}"></span>${s.title}</div><div class="m-v">${sec(s.key).items.length}<small>건</small></div></a>`).join('');
+    $('seg').innerHTML = SECTIONS.map(s=>`<button class="${s.key===homeTab?'on':''}" data-k="${s.key}">${s.title}</button>`).join('');
+    $('seg').querySelectorAll('button').forEach(b=>b.onclick=()=>{homeTab=b.dataset.k; renderHome();});
+    $('secDesc').textContent = SECTIONS.find(s=>s.key===homeTab).desc;
+    $('homeNews').innerHTML = sectionBlock(homeTab);
   }
-  fetch('news/index.json'+bust).then(r=>r.ok?r.json():{dates:[]}).catch(()=>({dates:[]})).then(idx=>{
-    const dates = (idx.dates||[]).slice().sort().reverse();
-    const sel = document.getElementById('archive');
-    sel.innerHTML = dates.length ? dates.map(d=>`<option value="${d}">${d}${d===todayKey?' (오늘)':''}</option>`).join('') : '<option>지난 호 없음</option>';
-    sel.onchange = ()=>openIssue(sel.value);
-    if(dates.length) openIssue(dates[0]); else renderNews();
+
+  function route(){
+    const v = (location.hash||'#home').slice(1);
+    document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('show'));
+    const dateTxt = issue ? fmtDate(issue.date)+' 발행' : '';
+    if(v==='voices'){
+      $('pageTitle').textContent='리더 발언'; $('pageSub').textContent=`AI·테크·경제 리더들이 최근 한 말 · ${dateTxt}`;
+      const vs=issue?.voices||[]; $('voices').innerHTML = vs.length?vs.map(voiceCard).join(''):'<div class="card empty">오늘 수집된 발언이 없어요.</div>';
+      $('view-voices').classList.add('show');
+    } else if(SECTIONS.some(s=>s.key===v)){
+      const s=SECTIONS.find(x=>x.key===v);
+      $('pageTitle').textContent=s.title; $('pageSub').textContent=`${s.desc} · ${dateTxt}`;
+      $('secBody').innerHTML = sectionBlock(v); $('view-section').classList.add('show');
+    } else {
+      const h=now.getHours();
+      $('pageTitle').textContent = h<11?'좋은 아침이에요':h<18?'오늘도 순항 중이에요':'오늘 하루 마무리해요';
+      $('pageSub').textContent = `${now.getFullYear()}년 ${fmtDate(todayKey)} · 루틴과 오늘의 브리핑`;
+      renderHome(); $('view-home').classList.add('show');
+    }
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+
+  function open(date){
+    const url = SAMPLE ? 'news/sample.json' : `news/${date}.json`;
+    return fetch(url+bust).then(r=>r.json()).then(d=>{issue=d; renderNav(); route();});
+  }
+  if(SAMPLE){ $('sampleBanner').hidden=false; $('archive').innerHTML='<option>예시 데이터</option>'; open(); }
+  else fetch('news/index.json'+bust).then(r=>r.ok?r.json():{dates:[]}).catch(()=>({dates:[]})).then(idx=>{
+    const dates=(idx.dates||[]).slice().sort().reverse();
+    $('archive').innerHTML = dates.length ? dates.map(d=>`<option value="${d}">${d}${d===todayKey?' (오늘)':''}</option>`).join('') : '<option>발행 전</option>';
+    $('archive').onchange=()=>open($('archive').value);
+    if(dates.length) open(dates[0]); else { renderNav(); route(); }
   });
 })();
 </script>
