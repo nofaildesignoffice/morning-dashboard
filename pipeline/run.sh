@@ -26,7 +26,7 @@ for attempt in 1 2; do
   timeout 2400 claude -p "morning-newsletter 스킬을 사용해 $DATE 호를 편집해. 작업 폴더는 현재 repo다. work/$DATE/draft.json을 쓰고 python pipeline/validate.py $DATE 를 통과시켜. 끝나면 분야별 건수만 한 줄로 보고해." \
     --model sonnet \
     --permission-mode acceptEdits \
-    --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "WebFetch" "WebSearch" "Skill" "Bash(python pipeline/validate.py:*)" \
+    --allowedTools "Read" "Write" "Edit" "Glob" "Grep" "WebFetch" "WebSearch" "Skill" "Bash(python pipeline/validate.py:*)" "Bash(python pipeline/read.py:*)" \
     < /dev/null
   python pipeline/validate.py "$DATE" && break
   [ "$attempt" = 2 ] && { echo "[error] 검증 실패 — 발행하지 않음"; exit 1; }
