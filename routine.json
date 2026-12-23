@@ -12,7 +12,7 @@
         {
           "id": "reading",
           "text": "독서",
-          "link": "#reading"
+          "link": "#reading/new"
         },
         {
           "id": "workout",
@@ -37,7 +37,7 @@
         {
           "id": "study",
           "text": "공부",
-          "link": "#study"
+          "link": "#study/new"
         }
       ]
     },
@@ -48,7 +48,7 @@
         {
           "id": "diary",
           "text": "일기 쓰기",
-          "link": "#diary"
+          "link": "#diary/new"
         }
       ]
     }
