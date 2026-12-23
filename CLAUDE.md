@@ -5,7 +5,7 @@
 ## 구조
 | 경로 | 역할 |
 |---|---|
-| `index.html` | 대시보드 UI(루틴 + 6개 분야 뉴스 + 리더 발언). `?sample=1`이면 news/sample.json 시안 |
+| `index.html` | 대시보드 UI(오늘=루틴·요약 / 뉴스레터=6개 분야+리더 발언 한 페이지 / 기록=독서·공부·일기, 브라우저 localStorage 저장). `?sample=1`이면 news/sample.json 시안 |
 | `routine.json` | 사용자 루틴(사용자가 직접 관리, 편집 단계에서 수정 금지) |
 | `sources.json` | 수집 출처 정본(분야별 RSS·Google News 검색어·HN·유튜브·레딧·X 계정, 출처별 "왜 보는지", 분야별 cap) |
 | `pipeline/fetch.py` | 1단계 결정적 수집 → `work/<date>/candidates.json` |

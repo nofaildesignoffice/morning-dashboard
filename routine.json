@@ -4,30 +4,52 @@
       "label": "아침",
       "icon": "🌅",
       "items": [
-        { "id": "newsletter", "text": "뉴스레터 읽기", "link": "#newsletter" },
-        { "id": "reading", "text": "독서" },
-        { "id": "workout", "text": "운동 다녀오기" }
+        {
+          "id": "newsletter",
+          "text": "뉴스레터 읽기",
+          "link": "#newsletter"
+        },
+        {
+          "id": "reading",
+          "text": "독서",
+          "link": "#reading"
+        },
+        {
+          "id": "workout",
+          "text": "운동 다녀오기"
+        }
       ]
     },
     {
       "label": "낮",
       "icon": "💼",
       "items": [
-        { "id": "work", "text": "업무 시작" }
+        {
+          "id": "work",
+          "text": "업무 시작"
+        }
       ]
     },
     {
       "label": "저녁",
       "icon": "📚",
       "items": [
-        { "id": "study", "text": "공부" }
+        {
+          "id": "study",
+          "text": "공부",
+          "link": "#study"
+        }
       ]
     },
     {
       "label": "자기 전",
       "icon": "🌙",
       "items": [
-        { "id": "diary", "text": "일기 쓰기" }
+        {
+          "id": "diary",
+          "text": "일기 쓰기",
+          "link": "#diary"
+        }
       ]
     }
   ]
