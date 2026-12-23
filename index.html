@@ -190,6 +190,15 @@ input[type=date].in{color-scheme:light;max-width:200px}
 .entry p{font-size:13.5px;color:var(--muted);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .backup{font-size:12.5px;color:var(--dim);line-height:1.7;margin-top:22px}
 .backup a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.vbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--raised);border:1px dashed var(--line);border-radius:13px;padding:12px 14px}
+.mic{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:11px;padding:10px 16px;min-height:44px;background:var(--dark-ink);color:#fff;font-weight:700;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.mic:disabled{opacity:.55;cursor:wait}
+.mic.rec{background:#D9534F;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,83,79,.45)}50%{box-shadow:0 0 0 8px rgba(217,83,79,0)}}
+.vstat{font-size:13.5px;color:var(--muted);flex:1;min-width:200px}
+.vstat.err{color:var(--coral-ink)}
+.vtrans summary{font-size:13px;color:var(--dim);cursor:pointer}
+.vtrans p{font-size:13.5px;color:var(--muted);background:#FBFAF7;border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-top:8px;white-space:pre-wrap}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--lime);color:var(--dark-ink);font-weight:700;font-size:14px;padding:11px 20px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translateX(-50%)}
 
@@ -442,12 +451,15 @@ input[type=date].in{color-scheme:light;max-width:200px}
     const flush = () => { if(half.length){ rows += half.length===2?`<div class="row2">${half.join('')}</div>`:half.join(''); half=[]; } };
     c.fields.forEach(f=>{ const h=fieldHtml(f, vals[f.k]); if(f.half){ half.push(h); if(half.length===2) flush(); } else { flush(); rows+=h; } }); flush();
     $('editor').innerHTML = `<div class="ed-head"><h3>${nEditing?'기록 수정':'새 기록'}</h3><span class="ed-state" id="edState">${restored?'임시 저장본을 불러왔어요':entry?.updated?'마지막 저장 '+stamp(entry.updated):''}</span></div>
+      <div class="vbox"><button type="button" class="mic" id="vRec">🎙 말로 기록하기</button><span class="vstat" id="vStat">누르고 말한 뒤 다시 누르면, Claude가 받아써서 항목별로 채워줘요.</span></div>
+      <details class="vtrans" id="vTrans" hidden><summary>받아쓴 원문 보기</summary><p id="vText"></p></details>
       <div class="fld"><label for="f-date">날짜</label><input class="in" type="date" id="f-date" value="${esc(vals.date||todayKey)}"></div>
       ${rows}
       <div class="ed-actions"><button class="btn primary" type="submit">저장</button><a class="btn ghost" href="#${kind}">취소</a><span class="sp"></span>${nEditing?'<button class="btn danger" type="button" id="edDel">삭제</button>':''}</div>`;
     $('editor').querySelectorAll('.moods button').forEach(b=>b.onclick=()=>{ nMood = nMood===b.dataset.m?'':b.dataset.m;
       $('editor').querySelectorAll('.moods button').forEach(x=>x.classList.toggle('on',x.dataset.m===nMood)); stashDraft(); });
     $('editor').oninput = stashDraft;
+    $('vRec').onclick = voiceToggle;
     if($('edDel')) $('edDel').onclick = () => { if(!confirmDel()) return;
       saveNotes(kind, notes(kind).filter(x=>x.id!==nEditing)); localStorage.removeItem(draftKey()); renderNav(); toast('삭제했어요'); location.hash = kind; };
     // 취소하면 임시 저장본도 버림
@@ -455,6 +467,66 @@ input[type=date].in{color-scheme:light;max-width:200px}
   }
   // 브라우저 confirm 대신 두 번 누르기로 삭제 확인
   function confirmDel(){ const b=$('edDel'); if(b.dataset.arm) return true; b.dataset.arm=1; b.textContent='한 번 더 누르면 삭제'; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.arm; b.textContent='삭제'; } },3000); return false; }
+  /* ---------- 음성 기록: PC의 음성 도우미(pipeline/voice_server.py)가 받아쓰기 + claude -p 정리 ---------- */
+  const VOICE = 'http://127.0.0.1:8770';
+  let rec = null, recChunks = [], recTimer = null, recStart = 0, recGen = 0;
+  const vstat = (t, err) => { const el=$('vStat'); if(el){ el.textContent=t; el.classList.toggle('err',!!err); } };
+  const vfetch = (path, opt={}, ms=200000) => { const c=new AbortController(); const t=setTimeout(()=>c.abort(),ms);
+    return fetch(VOICE+path,{...opt,signal:c.signal}).then(async r=>{ const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||('HTTP '+r.status)); return j; }).finally(()=>clearTimeout(t)); };
+  async function voiceToggle(){
+    const btn = $('vRec');
+    if(rec && rec.state==='recording'){ rec.stop(); return; }
+    btn.disabled = true; vstat('PC 음성 도우미 연결 중…');
+    try{ await vfetch('/health',{},2500); }
+    catch(e){ btn.disabled=false; vstat('PC 음성 도우미가 꺼져 있어요. 이 PC에서 작업 스케줄러의 MorningVoice를 실행하거나 PC에 다시 로그인해 주세요.', true); return; }
+    let stream;
+    try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+    catch(e){ btn.disabled=false; vstat('마이크 권한이 없어요. 주소창 왼쪽 자물쇠에서 마이크를 허용해 주세요.', true); return; }
+    vfetch('/warmup',{},5000).catch(()=>{});
+    const kind = nKind, gen = ++recGen;
+    recChunks = []; rec = new MediaRecorder(stream);
+    rec.ondataavailable = e => { if(e.data.size) recChunks.push(e.data); };
+    rec.onstop = async () => {
+      clearInterval(recTimer); stream.getTracks().forEach(t=>t.stop());
+      const blob = new Blob(recChunks,{type:rec.mimeType||'audio/webm'}); rec = null;
+      const b = $('vRec'); if(!b || gen!==recGen) return;            // 페이지를 떠났으면 버림
+      b.classList.remove('rec'); b.textContent='🎙 말로 기록하기'; b.disabled = true;
+      if(blob.size < 1000){ b.disabled=false; vstat('녹음된 소리가 없어요. 다시 시도해 주세요.', true); return; }
+      try{
+        vstat('받아쓰는 중… (처음엔 모델을 올리느라 30초쯤 걸려요)');
+        const {text} = await vfetch('/transcribe',{method:'POST',headers:{'Content-Type':blob.type},body:blob});
+        if(!text){ throw new Error('알아들은 말이 없어요'); }
+        if(gen!==recGen) return;
+        $('vTrans').hidden=false; $('vText').textContent=text;
+        vstat('Claude가 항목별로 정리하는 중…');
+        try{
+          const {fields} = await vfetch('/organize',{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({kind, text, current:readForm(), today:todayKey})});
+          if(gen!==recGen) return;
+          applyFields(fields); vstat('채웠어요. 내용을 확인하고 저장해 주세요. 더 말하면 이어서 붙여요.');
+        }catch(e){
+          const body=$('f-body'); body.value = (body.value?body.value+'\n\n':'') + text; stashDraft();
+          vstat('정리에 실패해서 받아쓴 글을 본문에 그대로 넣었어요. ('+e.message+')', true);
+        }
+      }catch(e){ vstat('받아쓰기에 실패했어요: '+e.message, true); }
+      finally{ const bb=$('vRec'); if(bb) bb.disabled=false; }
+    };
+    rec.start(); recStart = Date.now();
+    btn.disabled = false; btn.classList.add('rec');
+    const tick = () => { const s=Math.floor((Date.now()-recStart)/1000); btn.textContent=`■ 말하기 끝 ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
+    tick(); recTimer = setInterval(tick, 500);
+    vstat('듣고 있어요. 다 말했으면 버튼을 다시 눌러 주세요.');
+  }
+  function applyFields(f){
+    Object.entries(f||{}).forEach(([k,v])=>{
+      if(k==='mood'){ nMood=v||''; $('editor').querySelectorAll('.moods button').forEach(x=>x.classList.toggle('on',x.dataset.m===nMood)); return; }
+      const el = $('f-'+k); if(el && typeof v==='string') el.value = v;
+    });
+    stashDraft();
+  }
+  // 쓰기 페이지를 떠나면 녹음 중지
+  window.addEventListener('hashchange',()=>{ recGen++; if(rec && rec.state==='recording') rec.stop(); });
+
   function readForm(){
     const o = {date: $('f-date').value || todayKey};
     NOTES[nKind].fields.forEach(f=>{ o[f.k] = f.mood ? nMood : ($('f-'+f.k).value||'').trim(); });

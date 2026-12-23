@@ -13,6 +13,7 @@
 | `.claude/skills/morning-newsletter/` | 3단계 편집 스킬(선별·원문 확인·작성) → `work/<date>/draft.json` |
 | `pipeline/validate.py` | 4단계 검증(URL 조작·발언 조작·중복·cap) — 실패 시 발행 차단 |
 | `pipeline/publish.py` | 5단계 `news/<date>.json`, `news/index.json`, `state/seen.json`(14일 기억) 갱신 |
+| `pipeline/voice_server.py` | 음성 기록 도우미(127.0.0.1:8770, 로그인 시 작업 스케줄러 `MorningVoice`가 pythonw로 실행). 쓰기 페이지 🎙 → faster-whisper large-v3(GPU, int8_float16) 받아쓰기 → `claude -p --model sonnet`으로 항목별 정리. CUDA DLL은 pip `nvidia-cublas-cu12`·`nvidia-cudnn-cu12`. 로그 `logs/voice.log` |
 
 ## 규칙
 - 편집 단계는 `work/<date>/draft.json`만 쓴다. `index.html`, `routine.json`, `sources.json`, `pipeline/`은 건드리지 않는다.
