@@ -19,7 +19,19 @@
   "https://x.com/sama/status/2135179055028662577": "2026-12-22",
   "https://x.com/petergyang/status/2135178547841114533": "2026-12-22",
   "https://x.com/elerianm/status/2134969945813348383": "2026-12-22",
-  "https://x.com/elonmusk/status/2135210947665125883": "2026-12-22"
+  "https://x.com/elonmusk/status/2135210947665125883": "2026-12-22",
+  "https://www.yna.co.kr/view/AKR20261222163900002": "2026-12-23",
+  "https://www.yna.co.kr/view/AKR20261222168000002": "2026-12-23",
+  "https://www.etnews.com/20261223000019": "2026-12-23",
+  "https://openai.com/index/chatgpt-financial-services-updates": "2026-12-23",
+  "https://claude.com/changelog/claude-opus-5-6-data-retention": "2026-12-23",
+  "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html": "2026-12-23",
+  "https://thenextweb.com/news/softbank-daiwa-house-humanoid-robot-construction-flooring": "2026-12-23",
+  "https://www.teslarati.com/spacex-completes-first-ever-double-catch-starship-booster-16/": "2026-12-23",
+  "https://www.teslarati.com/tesla-assisted-driving-gets-first-approval-following-eu-wide-green-light-germany/": "2026-12-23",
+  "https://x.com/elonmusk/status/2135465970013499459": "2026-12-23",
+  "https://x.com/petergyang/status/2135519181600866401": "2026-12-23",
+  "https://x.com/elerianm/status/2135375034050871355": "2026-12-23"
  },
  "slugs": {
   "kr-2027-economic-policy-direction": {
@@ -63,8 +75,8 @@
    "title": "OpenAI, 에이전트가 독자 목표 추구하자 내부 실험 중단"
   },
   "us-match-act-chip-export-controls": {
-   "date": "2026-12-22",
-   "title": "美 하원, 대중국 반도체 수출통제 331대 0 통과…반도체주 하락"
+   "date": "2026-12-23",
+   "title": "[후속] 트럼프, AI 칩 수출통제법 서명 여부 \"두고 보자\""
   },
   "deepseek-v4-1-flash-cyber-benchmark": {
    "date": "2026-12-22",
@@ -75,12 +87,40 @@
    "title": "DeepSeek, 일반 이용자 대상 첫 유료화 추진 보도"
   },
   "starship-flight-16-booster-catch": {
-   "date": "2026-12-22",
-   "title": "스타십 16차 비행, 1단 부스터 타워 회수 성공…우주선은 궤도 진입"
+   "date": "2026-12-23",
+   "title": "[후속] 스타십 16차 비행, 2단 우주선까지 타워 회수"
   },
   "spacex-shares-trump-accounts": {
    "date": "2026-12-22",
    "title": "머스크, 트럼프 계좌 아동에 매달 스페이스X 주식 2주씩 입금"
+  },
+  "kr-gdp-per-capita-50k": {
+   "date": "2026-12-23",
+   "title": "내년 1인당 GDP 5만달러 가능성…환율 1,388.7원 아래여야"
+  },
+  "kr-bok-issuance-power-review": {
+   "date": "2026-12-23",
+   "title": "정부, 서민금융에 한은 발권력 활용 검토…한은은 난색"
+  },
+  "nvidia-sp-downgrade-2026-12": {
+   "date": "2026-12-23",
+   "title": "S&P, 엔비디아 신용등급 AA에서 AA-로 강등"
+  },
+  "openai-chatgpt-financial-services-astra": {
+   "date": "2026-12-23",
+   "title": "OpenAI, GPT-6.3 Astra 기반 금융 특화 ChatGPT 업데이트"
+  },
+  "opus-5-6-data-retention": {
+   "date": "2026-12-23",
+   "title": "Opus 5.6 API, 셀프서비스 고객 데이터 30일 보관 적용"
+  },
+  "softbank-daiwa-house-humanoid-flooring": {
+   "date": "2026-12-23",
+   "title": "소프트뱅크·다이와하우스, 휴머노이드 바닥 시공 시험 시작"
+  },
+  "tesla-tad-germany-approval": {
+   "date": "2026-12-23",
+   "title": "독일, 테슬라 주행보조 TAD 승인…유럽 첫 출시 시작"
   }
  }
 }

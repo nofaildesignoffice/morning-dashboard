@@ -1,0 +1,291 @@
+{
+ "date": "2026-12-23",
+ "generated_at": "2026-12-23 10:30 KST",
+ "brief": [
+  "S&P가 엔비디아 신용등급을 AA-로 낮췄고, 중국 AI 칩 수출통제법에 대해 트럼프 대통령은 서명 여부를 밝히지 않았다.",
+  "스페이스X가 스타십 1단과 2단을 한 발사에서 모두 회수해 궤도급 로켓 완전 회수를 처음 달성했다.",
+  "Anthropic이 Claude Opus 5.6 API에 기본 30일 데이터 보관을 적용해 기업 고객의 데이터 처리 확인이 필요해졌다."
+ ],
+ "sections": [
+  {
+   "key": "kr",
+   "title": "국내 경제",
+   "keywords": [
+    "1인당 GDP",
+    "원/달러 환율",
+    "한국은행",
+    "서민금융"
+   ],
+   "items": [
+    {
+     "slug": "kr-gdp-per-capita-50k",
+     "type": "news",
+     "score": 7,
+     "title": "내년 1인당 GDP 5만달러 가능성…환율 1,388.7원 아래여야",
+     "summary": "올해 1인당 GDP는 4만4천619달러로 계산된다. 정부 내년 경상성장률 전망(8.7%)을 적용하면 연평균 환율이 1,388.7원보다 낮을 때 5만달러를 넘는다. 올해 평균 환율이 이어지면 4만8천473달러에 그친다.",
+     "why": "원화 강세가 전제인 숫자라 환율 흐름이 핵심 변수다. 명목 GDP에서 IT 비중이 9.0%에서 23.1%로 커졌고 성장이 가계와 내수로 덜 퍼진다는 진단이 함께 나온다. 반도체 쏠림이 내수 업종인 고객사 체감 경기와 다를 수 있다는 해석이 가능하다.",
+     "source": "연합뉴스",
+     "published": "12/23 05:15",
+     "url": "https://www.yna.co.kr/view/AKR20261222163900002"
+    },
+    {
+     "slug": "kr-bok-issuance-power-review",
+     "type": "news",
+     "score": 7,
+     "title": "정부, 서민금융에 한은 발권력 활용 검토…한은은 난색",
+     "summary": "정부가 10월 서민금융진흥원 등에 한은이 직접 재원을 출연하는 방안을 타진한 것으로 확인됐다. 한은은 법적 근거 부족과 중앙은행 역할을 이유로 부적절하다는 입장으로 전해졌다. 한은은 올해 하반기 기준금리를 세 차례 인상했다.",
+     "why": "발권력으로 재원을 대면 본원통화가 늘어 물가 압력이 커질 수 있다고 기사는 짚는다. 금리 인상과 유동성 공급이 충돌하므로 통화정책 신뢰와 금리 경로에 영향을 줄 수 있다는 해석이다. 채권·환율 투자 판단에 변수다.",
+     "source": "연합뉴스",
+     "published": "12/23 05:50",
+     "url": "https://www.yna.co.kr/view/AKR20261222168000002"
+    }
+   ]
+  },
+  {
+   "key": "global",
+   "title": "글로벌 경제",
+   "keywords": [
+    "엔비디아",
+    "신용등급",
+    "S&P",
+    "수출통제"
+   ],
+   "items": [
+    {
+     "slug": "nvidia-sp-downgrade-2026-12",
+     "type": "news",
+     "score": 8,
+     "title": "S&P, 엔비디아 신용등급 AA에서 AA-로 강등",
+     "summary": "S&P가 22일 엔비디아 장기 기업신용등급을 AA에서 AA-로 한 단계 낮추고 전망을 부정적으로 제시했다. 젠슨 황 CEO를 둘러싼 대중 수출통제 위반 조사가 배경이다. S&P는 사업·재무 펀더멘털은 견고하고 실적·신용지표에 중대한 악영향은 없을 것으로 봤다.",
+     "why": "등급은 여전히 최상위권 투자적격이고 문제는 실적이 아니라 지배구조 리스크다. 추가 조사 결과에 따라 재강등 가능성이 열려 있어 AI 반도체 관련주의 변동성 요인이 된다는 해석이다.",
+     "source": "전자신문",
+     "published": "12/23 07:59",
+     "url": "https://www.etnews.com/20261223000019"
+    }
+   ]
+  },
+  {
+   "key": "ai",
+   "title": "AI",
+   "keywords": [
+    "GPT-6.3 Astra",
+    "Opus 5.6",
+    "데이터 보관",
+    "금융 AI"
+   ],
+   "items": [
+    {
+     "slug": "openai-chatgpt-financial-services-astra",
+     "type": "official",
+     "score": 7,
+     "title": "OpenAI, GPT-6.3 Astra 기반 금융 특화 ChatGPT 업데이트",
+     "summary": "OpenAI가 ChatGPT for Financial Services에 기업 스크리너와 정밀 금융 검색을 추가하고 LSEG 컨센서스 추정치와 Grata 비상장사 데이터를 붙였다. 내부 투자은행 업무 56건 평가에서 GPT-6.3 Astra는 평균 50.9%로 Claude Fable 5.2의 46.8%를 앞섰고 작업당 비용은 약 70% 낮다고 밝혔다.",
+     "why": "수치는 OpenAI 자체 평가라 독립 검증 전까지 참고치다. 업종별 전용 검색 인덱스와 데이터 제휴로 범용 모델 위에 도메인 서비스가 얹히는 흐름이며, 고객사 업종별 AI 상품을 설계할 때 참고할 구도다.",
+     "source": "OpenAI",
+     "published": "12/23 04:00",
+     "url": "https://openai.com/index/chatgpt-financial-services-updates"
+    },
+    {
+     "slug": "opus-5-6-data-retention",
+     "type": "official",
+     "score": 7,
+     "title": "Opus 5.6 API, 셀프서비스 고객 데이터 30일 보관 적용",
+     "summary": "Claude Platform 셀프서비스 고객은 Opus 5.6을 데이터 보관이 적용된 상태로 쓰며 데이터는 30일간 저장된 뒤 일부 예외를 제외하고 삭제된다. 데이터 무보존(ZDR)은 기업 고객에게 제공되고 계정팀이 없는 기업은 인증 포털로 신청한다. 개인 플랜의 보관 정책은 바뀌지 않는다.",
+     "why": "고객사 정보를 API에 넣어 쓰는 대행 업무라면 계약서와 개인정보 처리 안내에 보관 사실을 반영해야 할 수 있다. 보관을 피해야 하는 작업은 ZDR 자격 확인이나 다른 모델 사용을 검토해야 한다는 해석이다.",
+     "source": "Anthropic Claude 변경 내역",
+     "published": "12/23 02:21",
+     "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+    }
+   ]
+  },
+  {
+   "key": "china",
+   "title": "중국",
+   "keywords": [
+    "수출통제법",
+    "AI 칩",
+    "트럼프",
+    "엔비디아"
+   ],
+   "items": [
+    {
+     "slug": "us-match-act-chip-export-controls",
+     "type": "news",
+     "score": 8,
+     "title": "[후속] 트럼프, AI 칩 수출통제법 서명 여부 \"두고 보자\"",
+     "summary": "트럼프 대통령은 22일 플로리다에서 기자들에게 수출통제현대화법에 서명할지 묻는 질문에 \"We'll see\"라고만 답했다. 법안은 하원이 331대 0, 상원이 만장일치로 통과시켰다. 의회가 휴회해 임기 종료까지 2주가 채 남지 않아 거부권 없이도 사실상 폐기될 수 있다고 CNBC는 짚었다.",
+     "why": "서명 여부에 따라 중국향 AI 칩 규제 강도가 갈려 반도체 업종의 방향성이 달라진다. 결론이 연말까지 미뤄질 수 있어 한동안 불확실성이 이어진다는 해석이다.",
+     "source": "CNBC",
+     "published": "12/23 07:15",
+     "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html"
+    }
+   ]
+  },
+  {
+   "key": "physical",
+   "title": "피지컬 AI",
+   "keywords": [
+    "휴머노이드",
+    "건설",
+    "소프트뱅크",
+    "시뮬레이션"
+   ],
+   "items": [
+    {
+     "slug": "softbank-daiwa-house-humanoid-flooring",
+     "type": "news",
+     "score": 6,
+     "title": "소프트뱅크·다이와하우스, 휴머노이드 바닥 시공 시험 시작",
+     "summary": "소프트뱅크와 다이와하우스가 일본산 휴머노이드로 바닥 지지 기둥에 접착제를 바르고 끼우는 작업을 시험한다. 시험은 현장이 아닌 3D 스캔 기반 시뮬레이션과 시험장에서 하고, 원격 조작 데이터로 AI 모델을 학습시킨다. 실제 현장 시험은 여러 로봇 업체와 계획 중이나 일정은 밝히지 않았다.",
+     "why": "건설 인력이 줄어드는 환경에서 시뮬레이션과 원격 조작 데이터로 학습시키는 방식이다. 아직 현장 투입 전이라 상용화 시점 판단은 이르다는 해석이다.",
+     "source": "The Next Web",
+     "published": "12/23 00:33",
+     "url": "https://thenextweb.com/news/softbank-daiwa-house-humanoid-robot-construction-flooring"
+    }
+   ]
+  },
+  {
+   "key": "musk",
+   "title": "머스크",
+   "keywords": [
+    "스타십",
+    "더블 캐치",
+    "스타링크",
+    "테슬라 TAD"
+   ],
+   "items": [
+    {
+     "slug": "starship-flight-16-booster-catch",
+     "type": "news",
+     "score": 9,
+     "title": "[후속] 스타십 16차 비행, 2단 우주선까지 타워 회수",
+     "summary": "스페이스X가 월요일 슈퍼헤비 부스터를 회수한 데 이어 화요일 오후 3시 직전(미 동부) Ship 43을 발사탑 팔로 받아냈다. 우주선은 스타링크 V3 위성 24기를 모두 배치한 뒤 귀환했다. 한 발사에서 궤도급 로켓 두 단을 모두 회수한 것은 처음이다.",
+     "why": "재사용이 가능하다는 것을 실물로 입증해 발사 비용 구조를 바꿀 근거가 생겼다. 스타링크 위성 배치 확대와 연결되는 흐름이라는 해석이다. 상업적 재비행 여부가 다음 확인 지점이다.",
+     "source": "Teslarati",
+     "published": "12/23 04:47",
+     "url": "https://www.teslarati.com/spacex-completes-first-ever-double-catch-starship-booster-16/"
+    },
+    {
+     "slug": "tesla-tad-germany-approval",
+     "type": "news",
+     "score": 6,
+     "title": "독일, 테슬라 주행보조 TAD 승인…유럽 첫 출시 시작",
+     "summary": "독일 연방교통부가 22일부터 테슬라 어시스티드 드라이빙(TAD) 승인을 확인했고 소프트웨어 배포가 시작됐다. 12월 15일 EU 기술위원회 표결 이후 첫 사례다. 감독이 필요한 레벨2 시스템이며 HW4 이상 차량에 월 99유로(부가세 포함)로 보도됐다. EU 전체 승인 시행법은 1월 중순 예상이다.",
+     "why": "인구 약 8천3백만 명의 독일에서 구독 매출이 시작되는 첫 시험대다. 구독 가입률이 유럽 확산 속도를 가늠할 지표라는 해석이다.",
+     "source": "Teslarati",
+     "published": "12/23 01:05",
+     "url": "https://www.teslarati.com/tesla-assisted-driving-gets-first-approval-following-eu-wide-green-light-germany/"
+    }
+   ]
+  }
+ ],
+ "voices": [
+  {
+   "person": "일론 머스크",
+   "role": "테슬라·스페이스X CEO",
+   "section": "musk",
+   "quote": "우주선과 부스터 모두 상태가 좋아 다시 비행시킬 것이다. 재사용은 인류가 여러 행성에 사는 데 필요한 근본적 돌파구다. 소모성 로켓으로는 현실적으로 불가능하기 때문이다.",
+   "original": "Both ship and booster are in good shape and will be reflown. Reusability is the fundamental breakthrough needed to make life multiplanetary, as it is, for practical purposes, impossible to do so with expendable rockets.",
+   "context": "스타십 16차 비행에서 1단과 2단을 모두 회수한 직후 올린 글이다.",
+   "source": "X",
+   "date": "12/23",
+   "url": "https://x.com/elonmusk/status/2135465970013499459"
+  },
+  {
+   "person": "피터 양",
+   "role": "AI 실무 크리에이터",
+   "section": "ai",
+   "quote": "공짜 토큰이라 불평할 일은 아니지만, 내 소신은 앞으로 며칠은 에이전트 군단을 돌리는 데 정신을 쏟기보다 가족과 사랑하는 사람들에게 온전히 집중하라는 것이다.",
+   "original": "I guess we shouldn't complain about free tokens but my hot take is that you should spend the next few precious days with full attention on your family and loved ones IRL instead of being preoccupied with running swarms of agents.",
+   "context": "AI 연구소들이 연휴 동안 사용 한도를 두 배로 늘린 데 대한 반응이다.",
+   "source": "X",
+   "date": "12/23",
+   "url": "https://x.com/petergyang/status/2135519181600866401"
+  },
+  {
+   "person": "모하메드 엘에리언",
+   "role": "경제학자",
+   "section": "global",
+   "quote": "의회가 승인한 미국 기술 수출 규제 강화는 몇 주 전 내가 짚은 젠슨 황 사태의 매우 유력한 결과 세 가지 중 하나다.",
+   "original": "The tighter restrictions on US tech exports approved by Congress are one of the three highly likely consequences of the Jensen Huang saga that I identified a few weeks ago",
+   "context": "엔비디아 CEO를 둘러싼 수출통제 위반 논란과 의회의 수출통제법 통과를 연결해 설명한 글이다.",
+   "source": "X",
+   "date": "12/22",
+   "url": "https://x.com/elerianm/status/2135375034050871355"
+  }
+ ],
+ "coverage": {
+  "한국은행 보도자료": "ok(0)",
+  "전자신문": "ok(30)",
+  "매일경제": "ok(43)",
+  "연합뉴스 경제": "ok(120)",
+  "한국은행 경제통계": "ok(0)",
+  "CNBC Top News": "ok(30)",
+  "Anthropic News": "ok(0)",
+  "CNBC Economy": "ok(1)",
+  "OpenAI News": "ok(4)",
+  "Bloomberg Markets": "ok(20)",
+  "Google DeepMind": "ok(1)",
+  "TechCrunch AI": "ok(17)",
+  "Hugging Face Blog": "ok(2)",
+  "한국경제": "failed",
+  "Google AI Blog": "ok(1)",
+  "SCMP Tech": "ok(4)",
+  "GeekNews": "ok(20)",
+  "GoogleNews[China economy OR ECB OR \"Bank of Japan\" ]": "failed",
+  "NVIDIA Blog": "ok(0)",
+  "IEEE Spectrum Robotics": "ok(0)",
+  "HackerNews": "ok(22)",
+  "GoogleNews[Federal Reserve OR inflation OR \"Treasur]": "ok(15, 원문변환 5)",
+  "Teslarati": "ok(9)",
+  "Electrek": "ok(24)",
+  "GoogleNews[OpenAI OR Anthropic OR Gemini OR \"AI mod]": "ok(15, 원문변환 4)",
+  "GoogleNews[\"AI search\" OR \"AI Overviews\" OR \"AI Mod]": "ok(15, 원문변환 4)",
+  "GoogleNews[생성형 AI 기업 출시 OR AI 에이전트]": "ok(15, 원문변환 4)",
+  "GoogleNews[DeepSeek OR Qwen OR Kimi OR Moonshot OR ]": "ok(15, 원문변환 3)",
+  "GoogleNews[중국 AI OR 딥시크 OR 알리바바 AI]": "ok(15, 원문변환 3)",
+  "GoogleNews[humanoid robot OR \"physical AI\" OR \"Figu]": "ok(15, 원문변환 3)",
+  "GoogleNews[휴머노이드 OR 피지컬 AI OR 로봇 레인보우로보틱스 OR 두산로보틱스]": "ok(12, 원문변환 3)",
+  "GoogleNews[테슬라 OR 스페이스X OR 스타링크]": "ok(15, 원문변환 0)",
+  "GoogleNews[Tesla OR SpaceX OR Starship OR Starlink ]": "ok(15, 원문변환 0)",
+  "YouTube No Priors": "ok(1)",
+  "YouTube 빌더조쉬킴": "ok(0)",
+  "YouTube Dwarkesh Patel": "ok(1)",
+  "YouTube Latent Space": "ok(1)",
+  "YouTube Lex Fridman": "ok(1)",
+  "YouTube Lenny's Podcast": "ok(1)",
+  "YouTube Peter Yang": "ok(2)",
+  "YouTube AI Explained": "ok(0)",
+  "YouTube Y Combinator": "ok(1)",
+  "YouTube Bloomberg Podcasts (Odd Lots)": "ok(15)",
+  "YouTube EO Korea": "ok(1)",
+  "YouTube All-In Podcast": "ok(0)",
+  "YouTube Figure": "ok(1)",
+  "YouTube 슈카월드": "ok(2)",
+  "YouTube 삼프로TV": "ok(14)",
+  "YouTube Unitree Robotics": "ok(0)",
+  "YouTube Boston Dynamics": "ok(0)",
+  "YouTube NASASpaceflight": "ok(5)",
+  "YouTube Tesla": "ok(0)",
+  "r/LocalLLaMA": "ok(3)",
+  "r/MachineLearning": "ok(0)",
+  "r/robotics": "ok(0)",
+  "r/economics": "ok(4)",
+  "@sama": "ok(2)",
+  "@DarioAmodei": "ok(0)",
+  "@demishassabis": "ok(1)",
+  "@satyanadella": "ok(0)",
+  "@mustafasuleyman": "ok(0)",
+  "@karpathy": "ok(0)",
+  "@ylecun": "ok(0)",
+  "@AndrewYNg": "ok(0)",
+  "@simonw": "ok(2)",
+  "@petergyang": "ok(5)",
+  "@DrJimFan": "ok(0)",
+  "@adcock_brett": "ok(3)",
+  "@elonmusk": "ok(5)",
+  "@NickTimiraos": "ok(0)",
+  "@elerianm": "ok(4)",
+  "@RayDalio": "ok(2)"
+ }
+}
