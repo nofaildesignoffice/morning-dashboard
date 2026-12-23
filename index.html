@@ -323,7 +323,14 @@ input[type=date].in{color-scheme:light;max-width:200px}
         {k:'mood',  label:'오늘 기분', mood:1},
         {k:'title', label:'한 줄 제목', ph:'오늘을 한 줄로'},
         {k:'body',  label:'오늘 하루', area:12, req:1, ph:'있었던 일, 느낀 것, 배운 것'},
-        {k:'thanks',label:'감사한 일', area:2}]}
+        {k:'thanks',label:'감사한 일', area:2}]},
+    insight:{title:'인사이트', sub:'뉴스·책·대화·현장에서 얻은 깨달음을 모아요', head:'title',
+      fields:[
+        {k:'title', label:'인사이트 한 줄', req:1, ph:'예: 고객은 기능이 아니라 불안 해소를 산다'},
+        {k:'source',label:'어디서 얻었나', ph:'예: 뉴스레터 · 고객 미팅 · 책 · 유튜브', half:1},
+        {k:'tags',  label:'태그', ph:'예: 마케팅, AEO, 투자', half:1},
+        {k:'body',  label:'내용 · 근거', area:6, ph:'무엇을 보고 들었고, 왜 그렇게 생각했는지'},
+        {k:'apply', label:'적용할 점', area:3, ph:'노페일 사업이나 투자, 내 생활에 어떻게 쓸지'}]}
   };
   const $ = id => document.getElementById(id);
   const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -557,7 +564,7 @@ input[type=date].in{color-scheme:light;max-width:200px}
     const arr = notes(nKind).filter(x=>!q || JSON.stringify(x).toLowerCase().includes(q))
       .sort((a,b)=>b.date.localeCompare(a.date) || b.updated-a.updated);
     $('entries').innerHTML = arr.length ? arr.map(x=>`<a class="entry" href="#${nKind}/${x.id}">
-        <div class="e-top"><span>${esc(fmtDate(x.date))}</span><span>${esc(nKind==='reading'?(x.range||''):nKind==='study'?(x.source||''):'')}</span></div>
+        <div class="e-top"><span>${esc(fmtDate(x.date))}</span><span>${esc(nKind==='reading'?(x.range||''):nKind==='study'?(x.source||''):nKind==='insight'?(x.tags||x.source||''):'')}</span></div>
         <b>${esc(entryTitle(x))}</b><p>${esc(x.body||'')}</p></a>`).join('')
       : `<div class="card empty" style="grid-column:1/-1">${q?'검색 결과가 없어요.':'아직 기록이 없어요. “+ 새로 쓰기”로 첫 기록을 남겨보세요.'}</div>`;
   }
@@ -567,6 +574,7 @@ input[type=date].in{color-scheme:light;max-width:200px}
     let third;
     if(nKind==='reading') third = ['읽은 책', new Set(arr.map(x=>x.book.trim())).size, '권'];
     else if(nKind==='study') third = ['공부한 주제', new Set(arr.map(x=>x.topic.trim())).size, '개'];
+    else if(nKind==='insight'){ const d=KST(); d.setDate(d.getDate()-((d.getDay()+6)%7)); const wk=ymd(d); third = ['이번 주', arr.filter(x=>x.date>=wk).length, '개']; }
     else { let s=0; for(let i=0;i<3650;i++){const d=KST(); d.setDate(d.getDate()-i); if(arr.some(x=>x.date===ymd(d))) s++; else if(i===0) continue; else break;} third=['연속 작성', s, '일']; }
     $('noteKpis').innerHTML = `<div class="card lime"><div class="label">전체 기록</div><div class="value">${arr.length}<small>개</small></div></div>
       <div class="card"><div class="label">이번 달</div><div class="value">${month}<small>개</small></div></div>
