@@ -31,7 +31,23 @@
   "https://www.teslarati.com/tesla-assisted-driving-gets-first-approval-following-eu-wide-green-light-germany/": "2026-12-23",
   "https://x.com/elonmusk/status/2135465970013499459": "2026-12-23",
   "https://x.com/petergyang/status/2135519181600866401": "2026-12-23",
-  "https://x.com/elerianm/status/2135375034050871355": "2026-12-23"
+  "https://x.com/elerianm/status/2135375034050871355": "2026-12-23",
+  "https://www.mk.co.kr/news/economy/12241757": "2026-12-24",
+  "https://www.mk.co.kr/news/economy/12241696": "2026-12-24",
+  "https://www.mk.co.kr/news/economy/12241480": "2026-12-24",
+  "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html": "2026-12-24",
+  "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html": "2026-12-24",
+  "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/": "2026-12-24",
+  "https://news.hada.io/topic?id=39572&utm_source=geeknews&utm_medium=rss&utm_campaign=news": "2026-12-24",
+  "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/": "2026-12-24",
+  "https://oilprice.com/Energy/Energy-General/China-Eyes-Rare-Earth-Export-Ban-as-US-Chip-War-Escalates.html": "2026-12-24",
+  "https://www.etnews.com/20261223000385": "2026-12-24",
+  "https://www.teslarati.com/tesla-cybercab-drives-itself-owners-house-completing-first-delivery-autonomously/": "2026-12-24",
+  "https://x.com/sama/status/2135841878721589325": "2026-12-24",
+  "https://x.com/mustafasuleyman/status/2135752556836188189": "2026-12-24",
+  "https://x.com/NickTimiraos/status/2135732062552560042": "2026-12-24",
+  "https://x.com/adcock_brett/status/2135405574384984472": "2026-12-24",
+  "https://x.com/elonmusk/status/2135805341401329983": "2026-12-24"
  },
  "slugs": {
   "kr-2027-economic-policy-direction": {
@@ -43,8 +59,8 @@
    "title": "‘한국판 뉴럴링크’ 4056억…반도체·AI 중소기업에 2.5조 보증"
   },
   "kr-bok-relocation-dispute": {
-   "date": "2026-12-22",
-   "title": "한은 지방이전 갈등 정면충돌…23일 발표가 분수령"
+   "date": "2026-12-24",
+   "title": "[후속] 한은 노조 삭발·청와대 행진…세종 이전 반발 본격화"
   },
   "us-10y-yield-above-5-pce-ahead": {
    "date": "2026-12-22",
@@ -121,6 +137,46 @@
   "tesla-tad-germany-approval": {
    "date": "2026-12-23",
    "title": "독일, 테슬라 주행보조 TAD 승인…유럽 첫 출시 시작"
+  },
+  "fitch-korea-aa-minus-2026-12": {
+   "date": "2026-12-24",
+   "title": "피치, 한국 신용등급 AA- 유지…2028년 성장률 2.5% 전망"
+  },
+  "kr-insurance-premium-2027": {
+   "date": "2026-12-24",
+   "title": "내년 실손보험료 평균 9.2% 인상, 자동차보험은 1% 인하 추진"
+  },
+  "us-pce-nov-2026-core-3-4": {
+   "date": "2026-12-24",
+   "title": "美 11월 근원 PCE 3.4%, 3년 만의 최고…10년물 5.02%"
+  },
+  "us-china-truce-extension-2026-07": {
+   "date": "2026-12-24",
+   "title": "미중 무역휴전 7월 10일까지 연장…AI 칩 수출법은 변수"
+  },
+  "metr-anthropic-agent-control-report": {
+   "date": "2026-12-24",
+   "title": "METR, Anthropic의 AI 에이전트 통제 불충분 지적"
+  },
+  "claude-5-6-json-schema-guarantee-removed": {
+   "date": "2026-12-24",
+   "title": "Claude 5.6, JSON 스키마 보장 철회…실패 응답에도 과금"
+  },
+  "cloudflare-ai-hacking-3000-percent": {
+   "date": "2026-12-24",
+   "title": "Cloudflare, 12월 침해 대응 요청 3,000% 급증"
+  },
+  "china-rare-earth-ban-weighed": {
+   "date": "2026-12-24",
+   "title": "중국, 미 칩 규제법 맞서 희토류 수출 전면 금지 검토"
+  },
+  "figure-the-loop-400-humanoids": {
+   "date": "2026-12-24",
+   "title": "Figure AI, 휴머노이드 400대 공동 학습 시설 '더 루프' 공개"
+  },
+  "tesla-cybercab-first-customer-delivery": {
+   "date": "2026-12-24",
+   "title": "테슬라 사이버캡, 첫 고객 인도 완료…스스로 주행해 도착"
   }
  }
 }

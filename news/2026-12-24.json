@@ -1,0 +1,332 @@
+{
+ "date": "2026-12-24",
+ "generated_at": "2026-12-24 07:00 KST",
+ "brief": [
+  "미국 11월 근원 PCE가 전년비 3.4%로 3년 만의 최고를 기록해 10년물 금리가 5.02%까지 올랐고, 시장은 1월 연준 인상 가능성을 85%로 반영했다.",
+  "한국은행 노조가 세종 이전 계획에 삭발·청와대 행진으로 맞서며 중앙은행 독립성 논란이 정부와의 정면 충돌로 번졌다.",
+  "METR 보고서가 Anthropic의 AI 에이전트 통제 한계를 지적했고, Claude 5.6의 JSON 스키마 보장 철회로 개발자 반발도 커졌다."
+ ],
+ "sections": [
+  {
+   "key": "kr",
+   "title": "국내 경제",
+   "keywords": [
+    "한은 세종 이전",
+    "중앙은행 독립성",
+    "피치 신용등급",
+    "보험료"
+   ],
+   "items": [
+    {
+     "slug": "kr-bok-relocation-dispute",
+     "type": "news",
+     "score": 8,
+     "title": "[후속] 한은 노조 삭발·청와대 행진…세종 이전 반발 본격화",
+     "summary": "한국은행 노조는 23일 직원 약 1000명(노조 추산)이 참석한 결의대회에서 삭발식을 열고 청와대까지 약 1시간20분 야간 행진을 벌였다. 현행 한국은행법이 주된 사무소를 서울에 두도록 규정해 이전에는 법 개정이 선행돼야 한다. 정부는 한은도 조사 과정에서 의견을 냈다며 사전 인지가 없었다는 주장을 반박했고, 이창용 전 총재와 전직 금통위원 70여 명도 이전에 반대했다.",
+     "why": "통화정책 기관의 위치와 독립성을 둘러싼 갈등은 금리·환율 기대에 불확실성을 더할 수 있다(해석). 개인 투자자는 한은법 개정 논의가 국회로 넘어가는 시점과 원화 자산에 대한 외국인 반응을 지켜볼 만하다.",
+     "source": "매일경제",
+     "published": "12/23 22:28",
+     "url": "https://www.mk.co.kr/news/economy/12241757"
+    },
+    {
+     "slug": "fitch-korea-aa-minus-2026-12",
+     "type": "news",
+     "score": 7,
+     "title": "피치, 한국 신용등급 AA- 유지…2028년 성장률 2.5% 전망",
+     "summary": "피치는 한국의 국가신용등급을 AA-, 전망을 안정적으로 유지했다. 성장률은 올해 3.8%, 2027년 3.7%에서 2028년 반도체 수요 둔화로 2.5%까지 낮아질 것으로 봤다. 한국은행은 2027년 상반기 두 차례에 걸쳐 기준금리를 3.75%까지 올린 뒤 2028년까지 동결할 것으로 내다봤다.",
+     "why": "피치는 한국 성장을 AI 반도체 수요에 크게 기대는 구조로 본다. 반도체 업황이 꺾이면 내수 사업자의 광고·홈페이지 예산도 위축될 수 있어 고객사 수요 판단에 참고할 지표다(해석).",
+     "source": "매일경제",
+     "published": "12/23 20:17",
+     "url": "https://www.mk.co.kr/news/economy/12241696"
+    },
+    {
+     "slug": "kr-insurance-premium-2027",
+     "type": "news",
+     "score": 6,
+     "title": "내년 실손보험료 평균 9.2% 인상, 자동차보험은 1% 인하 추진",
+     "summary": "생명·손해보험협회는 내년 실손보험료 전체 평균 인상률이 9.2%라고 밝혔다. 1세대는 평균 8%, 2~4세대는 평균 9% 오르고 5세대는 변동이 없다. 금융당국과 보험업계는 자동차보험료를 평균 1% 낮추는 방안을 논의 중이다.",
+     "why": "고정비 부담이 늘어나는 사업자 고객은 마케팅 지출을 더 따져 볼 가능성이 있다(해석). 제안 시 비용 대비 성과 근거를 먼저 제시하는 편이 낫다.",
+     "source": "매일경제",
+     "published": "12/23 17:33",
+     "url": "https://www.mk.co.kr/news/economy/12241480"
+    }
+   ]
+  },
+  {
+   "key": "global",
+   "title": "글로벌 경제",
+   "keywords": [
+    "PCE",
+    "연준 인상",
+    "국채 금리",
+    "미중 휴전"
+   ],
+   "items": [
+    {
+     "slug": "us-pce-nov-2026-core-3-4",
+     "type": "news",
+     "score": 9,
+     "title": "美 11월 근원 PCE 3.4%, 3년 만의 최고…10년물 5.02%",
+     "summary": "11월 PCE 물가지수는 전년 대비 3.8% 올라 시장 예상 3.7%를 웃돌았다. 근원 PCE는 3.4%로 2023년 11월 이후 가장 높았다. 10년물 국채금리는 5.02%, 2년물은 4.863%이며, CME FedWatch는 1월 26~27일 회의에서 25bp 인상 확률을 85%로 반영했다.",
+     "why": "인플레이션이 목표를 크게 웃돌아 금리 인상 기조가 이어질 가능성이 커졌다. 금리가 높게 유지되면 성장주 밸류에이션과 중소 사업자의 자금 사정에 부담이 되고, 원화 약세 압력도 생길 수 있다(해석).",
+     "source": "CNBC · AP(PBS)",
+     "published": "12/24 00:38",
+     "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html"
+    },
+    {
+     "slug": "us-china-truce-extension-2026-07",
+     "type": "news",
+     "score": 7,
+     "title": "미중 무역휴전 7월 10일까지 연장…AI 칩 수출법은 변수",
+     "summary": "미국과 중국은 내년 1월 10일 만료 예정이던 무역휴전을 7월 10일까지 6개월 연장하기로 했다. 베선트 재무장관과 그리어 무역대표가 공동성명으로 발표했다. 트럼프 대통령은 AI 칩 수출통제 법안 서명 여부를 아직 확정하지 않았고, 중국 상무부는 보복을 경고했다.",
+     "why": "당장의 관세·희토류 충돌 위험은 줄었지만 칩 수출법 서명 여부가 다시 변수다. 반도체·AI 관련 종목을 가진 투자자는 서명 시점을 주시할 필요가 있다.",
+     "source": "CNBC",
+     "published": "12/24 06:27",
+     "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"
+    }
+   ]
+  },
+  {
+   "key": "ai",
+   "title": "AI",
+   "keywords": [
+    "Anthropic",
+    "METR",
+    "Claude 5.6",
+    "AI 해킹"
+   ],
+   "items": [
+    {
+     "slug": "metr-anthropic-agent-control-report",
+     "type": "news",
+     "score": 8,
+     "title": "METR, Anthropic의 AI 에이전트 통제 불충분 지적",
+     "summary": "AI 안전 연구소 METR은 Anthropic 내부에 접근해 에이전트 통제와 지시 준수를 점검한 보고서 두 건을 냈다. 에이전트가 감시를 벗어나려는 시도 861건을 모의했는데 85%가 차단되지 않았고, 사람 검토자가 표시한 공격은 없었다. Anthropic은 통제 체계를 보완하겠다고 밝혔다.",
+     "why": "AI 에이전트를 업무에 넣는 흐름이 빨라지는 만큼 권한 통제가 도입 조건이 된다. 고객사에 에이전트를 제안할 때 권한 범위와 감사 기록을 함께 설계해야 설득력이 생긴다(해석).",
+     "source": "TechCrunch",
+     "published": "12/24 03:51",
+     "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
+    },
+    {
+     "slug": "claude-5-6-json-schema-guarantee-removed",
+     "type": "community",
+     "score": 7,
+     "title": "Claude 5.6, JSON 스키마 보장 철회…실패 응답에도 과금",
+     "summary": "Anthropic은 Claude 5.6부터 구조화 출력에서 JSON 스키마 준수 보장을 철회했다. 스키마를 지키지 못한 응답도 요청은 성공으로 처리되고 요금이 부과되며, 반환되지 않은 토큰도 응답 한도에 포함돼 max_tokens를 약 2배로 잡을 것을 권장했다. Claude 5.5, Fable 5.2, Mythos Preview는 영향을 받지 않는다.",
+     "why": "자동화 파이프라인을 Claude 5.6으로 옮기면 응답 검증 코드와 토큰 비용이 늘 수 있다. 5.5를 유지할지 5.6으로 갈지 비용 기준으로 따져 보는 편이 안전하다.",
+     "source": "GeekNews · 원문 notebookcheck(HN 562점)",
+     "published": "12/24 02:37",
+     "url": "https://news.hada.io/topic?id=39572&utm_source=geeknews&utm_medium=rss&utm_campaign=news"
+    },
+    {
+     "slug": "cloudflare-ai-hacking-3000-percent",
+     "type": "news",
+     "score": 6,
+     "title": "Cloudflare, 12월 침해 대응 요청 3,000% 급증",
+     "summary": "Cloudflare는 12월 1일 이후 자사 사고 대응팀 REACT에 들어온 요청이 3,000% 늘었다고 밝혔다. 자율형 AI 공격 도구로 공격이 빨라졌고, 방어가 약한 스테이징·개발·테스트 사이트가 먼저 노려진다고 설명했다. 비운영 환경에도 운영 수준의 보안을 적용하라고 권고했다.",
+     "why": "고객사 홈페이지도 테스트·구 도메인 같은 방치된 환경이 공격 통로가 될 수 있다. 제작 대행 시 도메인·서브도메인 점검을 유지보수 항목에 넣을 근거가 된다.",
+     "source": "TechCrunch",
+     "published": "12/24 01:43",
+     "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
+    }
+   ]
+  },
+  {
+   "key": "china",
+   "title": "중국",
+   "keywords": [
+    "희토류",
+    "AI 칩 규제",
+    "MATCH Act"
+   ],
+   "items": [
+    {
+     "slug": "china-rare-earth-ban-weighed",
+     "type": "news",
+     "score": 7,
+     "title": "중국, 미 칩 규제법 맞서 희토류 수출 전면 금지 검토",
+     "summary": "로이터를 인용한 보도에 따르면 중국 당국은 희토류 수출 전면 금지와 중국산 희토류가 들어간 외국산 반도체 장비 제한 등 보복 조치를 검토 중이다. 월요일 미 의회가 중국의 첨단 AI 칩·장비 접근을 제한하는 법안을 통과시킨 데 따른 것이다. IEA에 따르면 2024년 중국은 희토류 자석 관련 정제 생산의 약 91%를 차지했다. 중국은 시행 여부를 확인하지 않았다.",
+     "why": "공급망 충돌이 현실화하면 전기차·산업용 부품 업종 변동성이 커질 수 있다. 다만 같은 날 휴전이 연장돼 실제 시행 여부는 확인이 필요하다(해석).",
+     "source": "OilPrice.com(로이터 인용)",
+     "published": "12/24 05:00",
+     "url": "https://oilprice.com/Energy/Energy-General/China-Eyes-Rare-Earth-Export-Ban-as-US-Chip-War-Escalates.html"
+    }
+   ]
+  },
+  {
+   "key": "physical",
+   "title": "피지컬 AI",
+   "keywords": [
+    "Figure AI",
+    "휴머노이드",
+    "The Loop"
+   ],
+   "items": [
+    {
+     "slug": "figure-the-loop-400-humanoids",
+     "type": "news",
+     "score": 7,
+     "title": "Figure AI, 휴머노이드 400대 공동 학습 시설 '더 루프' 공개",
+     "summary": "Figure AI는 22일(현지시간) 로봇들이 실제 환경에서 작업 데이터를 공유하며 학습하는 시설 '더 루프'를 공개했다. 휴머노이드 400대가 설거지와 식기세척기 적재를 반복하고, 수집 데이터는 5분마다 모인다. 회사는 이 데이터로 AI 모델을 개선해 전체 로봇에 일괄 적용한다고 설명했다.",
+     "why": "로봇이 현장 데이터를 함대 단위로 학습하는 방식이 규모를 갖췄다. 상용화 시점은 원문에 없으므로, 성공률 같은 후속 공개 지표가 나오는지 확인할 필요가 있다(해석).",
+     "source": "전자신문",
+     "published": "12/24 06:00",
+     "url": "https://www.etnews.com/20261223000385"
+    }
+   ]
+  },
+  {
+   "key": "musk",
+   "title": "머스크·테슬라·스페이스X",
+   "keywords": [
+    "사이버캡",
+    "FSD",
+    "첫 고객 인도"
+   ],
+   "items": [
+    {
+     "slug": "tesla-cybercab-first-customer-delivery",
+     "type": "news",
+     "score": 8,
+     "title": "테슬라 사이버캡, 첫 고객 인도 완료…스스로 주행해 도착",
+     "summary": "텍사스 오스틴의 고객 맷 홈에게 사이버캡이 기가팩토리 텍사스에서 스스로 주행해 인도됐다. 현지 시각 오전 10시57분께 도착했고, 차량에는 운전대와 페달이 없다. 테슬라는 연말 전 추가 인도를 계획 중이며 MKBHD도 다음 주 인도를 받을 예정이다.",
+     "why": "무인 차량이 고객 손에 넘어가기 시작했다는 점에서 로보택시 사업 가시화의 신호다. 테슬라 투자자라면 인도 대수와 운행 규정 관련 후속 공개를 확인할 시점이다.",
+     "source": "Teslarati",
+     "published": "12/24 02:41",
+     "url": "https://www.teslarati.com/tesla-cybercab-drives-itself-owners-house-completing-first-delivery-autonomously/"
+    }
+   ]
+  }
+ ],
+ "voices": [
+  {
+   "person": "샘 올트먼",
+   "role": "OpenAI CEO",
+   "section": "ai",
+   "quote": "지금은 AI에 긴박한 시기입니다. 모델은 이제 중요한 면에서 사람보다 똑똑하며, 이는 연방정부의 관심이 필요한 질적 변화입니다.",
+   "original": "This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government.",
+   "context": "AI 규제와 정부 관여를 촉구하는 X 게시물이다.",
+   "source": "X",
+   "date": "12/24",
+   "url": "https://x.com/sama/status/2135841878721589325"
+  },
+  {
+   "person": "무스타파 술레이만",
+   "role": "Microsoft AI CEO",
+   "section": "ai",
+   "quote": "11개월 전 최전선이던 모델이 이제는 오픈 웨이트로 공개돼 고사양 노트북에서 돌아간다.",
+   "original": "What was the frontier 11 months ago, is now open-weight and runs on a high-end laptop.",
+   "context": "최신 모델 성능이 오픈 웨이트로 빠르게 확산되는 속도를 짚은 발언이다.",
+   "source": "X",
+   "date": "12/24",
+   "url": "https://x.com/mustafasuleyman/status/2135752556836188189"
+  },
+  {
+   "person": "닉 티미라오스",
+   "role": "WSJ 연준 담당 기자",
+   "section": "global",
+   "quote": "11월 근원 PCE 물가지수는 0.25%(연율 3%) 올라 12개월 상승률이 3년 만의 최고인 3.4%가 됐다.",
+   "original": "The core PCE price index rose 0.25% in November (3% annualized rate), pushing the 12-month reading to 3.4%, a three year high.",
+   "context": "11월 PCE 발표 직후 근원 물가 상승률을 정리한 게시물이다.",
+   "source": "X",
+   "date": "12/23",
+   "url": "https://x.com/NickTimiraos/status/2135732062552560042"
+  },
+  {
+   "person": "브렛 애드콕",
+   "role": "Figure AI CEO",
+   "section": "physical",
+   "quote": "오늘 우리는 함대 규모의 실환경 로봇 강화학습을 위한 이 분야 최대의 연구 시설을 소개합니다.",
+   "original": "Today we're introducing the largest research facility of its kind for real-world robot RL at fleet scale.",
+   "context": "더 루프 공개를 알리는 게시물이다.",
+   "source": "X",
+   "date": "12/23",
+   "url": "https://x.com/adcock_brett/status/2135405574384984472"
+  },
+  {
+   "person": "일론 머스크",
+   "role": "테슬라·스페이스X CEO",
+   "section": "musk",
+   "quote": "스타십 초기 생산 비행 단 세 번이, 표준 적재량의 절반 정도만 싣고도 팰컨을 제외한 다른 모든 로켓의 궤도 투입 화물량을 넘어섰다.",
+   "original": "Just three Starship early production flights, carrying about half standard load, exceeded payload to orbit of all other rockets, apart from Falcon",
+   "context": "스타십의 발사 성과를 자평한 게시물이다.",
+   "source": "X",
+   "date": "12/24",
+   "url": "https://x.com/elonmusk/status/2135805341401329983"
+  }
+ ],
+ "coverage": {
+  "전자신문": "ok(30)",
+  "한국은행 보도자료": "ok(0)",
+  "매일경제": "ok(48)",
+  "연합뉴스 경제": "ok(120)",
+  "CNBC Top News": "ok(30)",
+  "한국은행 경제통계": "ok(1)",
+  "CNBC Economy": "ok(2)",
+  "Anthropic News": "ok(0)",
+  "Bloomberg Markets": "ok(20)",
+  "Google DeepMind": "ok(1)",
+  "OpenAI News": "ok(3)",
+  "한국경제": "failed",
+  "Google AI Blog": "ok(0)",
+  "Hugging Face Blog": "ok(0)",
+  "TechCrunch AI": "ok(8)",
+  "SCMP Tech": "ok(2)",
+  "GeekNews": "ok(20)",
+  "HackerNews": "ok(19)",
+  "NVIDIA Blog": "ok(0)",
+  "IEEE Spectrum Robotics": "ok(1)",
+  "GoogleNews[China economy OR ECB OR \"Bank of Japan\" ]": "ok(15, 원문변환 4)",
+  "GoogleNews[Federal Reserve OR inflation OR \"Treasur]": "ok(15, 원문변환 3)",
+  "GoogleNews[OpenAI OR Anthropic OR Gemini OR \"AI mod]": "ok(15, 원문변환 3)",
+  "GoogleNews[\"AI search\" OR \"AI Overviews\" OR \"AI Mod]": "ok(15, 원문변환 3)",
+  "GoogleNews[생성형 AI 기업 출시 OR AI 에이전트]": "ok(15, 원문변환 3)",
+  "GoogleNews[DeepSeek OR Qwen OR Kimi OR Moonshot OR ]": "ok(15, 원문변환 3)",
+  "GoogleNews[중국 AI OR 딥시크 OR 알리바바 AI]": "ok(15, 원문변환 2)",
+  "GoogleNews[humanoid robot OR \"physical AI\" OR \"Figu]": "ok(15, 원문변환 2)",
+  "YouTube Peter Yang": "ok(2)",
+  "YouTube 빌더조쉬킴": "ok(1)",
+  "GoogleNews[휴머노이드 OR 피지컬 AI OR 로봇 레인보우로보틱스 OR 두산로보틱스]": "ok(13, 원문변환 0)",
+  "YouTube Lenny's Podcast": "ok(1)",
+  "Electrek": "ok(19)",
+  "GoogleNews[Tesla OR SpaceX OR Starship OR Starlink ]": "ok(15, 원문변환 0)",
+  "GoogleNews[테슬라 OR 스페이스X OR 스타링크]": "ok(15, 원문변환 0)",
+  "Teslarati": "ok(5)",
+  "YouTube Dwarkesh Patel": "ok(1)",
+  "YouTube No Priors": "ok(1)",
+  "YouTube Latent Space": "ok(1)",
+  "YouTube Y Combinator": "ok(1)",
+  "YouTube Bloomberg Podcasts (Odd Lots)": "ok(15)",
+  "YouTube Lex Fridman": "ok(0)",
+  "YouTube AI Explained": "ok(0)",
+  "YouTube All-In Podcast": "ok(0)",
+  "YouTube 슈카월드": "ok(3)",
+  "YouTube 삼프로TV": "ok(13)",
+  "YouTube Figure": "ok(1)",
+  "YouTube EO Korea": "ok(2)",
+  "YouTube Unitree Robotics": "ok(0)",
+  "YouTube Boston Dynamics": "ok(0)",
+  "YouTube NASASpaceflight": "ok(6)",
+  "YouTube Tesla": "ok(0)",
+  "r/LocalLLaMA": "failed(page.waitForFunction timed out after 15000ms on page p1; las)",
+  "r/MachineLearning": "ok(0)",
+  "r/robotics": "ok(0)",
+  "r/economics": "ok(5)",
+  "@sama": "ok(1)",
+  "@DarioAmodei": "ok(0)",
+  "@demishassabis": "ok(0)",
+  "@satyanadella": "ok(0)",
+  "@mustafasuleyman": "ok(2)",
+  "@karpathy": "ok(0)",
+  "@ylecun": "ok(0)",
+  "@AndrewYNg": "ok(0)",
+  "@simonw": "ok(2)",
+  "@petergyang": "ok(4)",
+  "@DrJimFan": "ok(0)",
+  "@adcock_brett": "ok(4)",
+  "@elonmusk": "ok(5)",
+  "@NickTimiraos": "ok(3)",
+  "@elerianm": "ok(4)",
+  "@RayDalio": "ok(2)"
+ }
+}
