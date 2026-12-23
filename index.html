@@ -258,9 +258,8 @@ input[type=date].in{color-scheme:light;max-width:200px}
 
     <!-- NEWSLETTER (한 페이지) -->
     <section class="view" id="view-newsletter">
-      <div class="card lav brief"><div class="label">TODAY IN 3 LINES</div><ol id="nlBrief"></ol></div>
-      <hr class="divider" style="margin:28px 0 20px">
       <nav class="jump" id="jump"></nav>
+      <div id="nlBriefWrap"><div class="card lav brief" style="margin-top:22px"><div class="label">TODAY IN 3 LINES</div><ol id="nlBrief"></ol></div></div>
       <div id="nlBody"></div>
     </section>
 
@@ -396,26 +395,24 @@ input[type=date].in{color-scheme:light;max-width:200px}
     $('mini').innerHTML = SECTIONS.map(s=>`<a href="#newsletter/${s.key}"><div class="m-t"><span class="dot" style="background:${s.color}"></span>${s.title}</div><div class="m-v">${sec(s.key).items.length}<small>건</small></div></a>`).join('');
   }
 
-  function renderNewsletter(){
+  // 뉴스레터: 전체 탭 + 분야별 탭(각각 별도 페이지, #newsletter/<분야>)
+  function renderNewsletter(tab){
     const vs = issue?.voices||[];
-    $('nlBrief').innerHTML = briefHtml();
     const parts = SECTIONS.map(s=>({id:s.key, title:s.title, color:s.color, desc:s.desc, n:sec(s.key).items.length, html:sectionBlock(s.key)}));
     parts.push({id:'voices', title:'리더 발언', color:'#B8A5EC', desc:'AI·테크·경제 리더들이 최근 한 말 (원문 병기)', n:vs.length,
       html: vs.length ? `<div class="voices">${vs.map(voiceCard).join('')}</div>` : '<div class="card empty">오늘 수집된 발언이 없어요.</div>'});
-    $('jump').innerHTML = parts.map(p=>`<a href="#newsletter/${p.id}" data-j="${p.id}">${p.title} ${p.n||''}</a>`).join('');
-    $('nlBody').innerHTML = parts.map((p,i)=>`<section class="nl-sec" id="ns-${p.id}" style="${i?'margin-top:44px':'margin-top:22px'}">
+    if(!parts.some(p=>p.id===tab)) tab = 'all';
+    const total = parts.reduce((a,p)=>a+p.n,0);
+    $('jump').innerHTML = `<a href="#newsletter" class="${tab==='all'?'on':''}">전체 ${total||''}</a>` +
+      parts.map(p=>`<a href="#newsletter/${p.id}" class="${tab===p.id?'on':''}">${p.title} ${p.n||''}</a>`).join('');
+    $('nlBriefWrap').hidden = tab!=='all';
+    $('nlBrief').innerHTML = briefHtml();
+    const show = tab==='all' ? parts : parts.filter(p=>p.id===tab);
+    $('nlBody').innerHTML = show.map(p=>`<section class="nl-sec" style="margin-top:${tab==='all'?44:26}px">
         <div class="sec-title"><div><h2><span class="dot lg" style="background:${p.color}"></span>${p.title}<span class="n">${p.n}건</span></h2><p>${esc(p.desc)}</p></div></div>
         ${p.html}</section>`).join('');
-    $('jump').querySelectorAll('a').forEach(a=>a.onclick=e=>{ e.preventDefault();
-      history.replaceState(null,'','#newsletter/'+a.dataset.j); $('ns-'+a.dataset.j).scrollIntoView({behavior:'smooth'}); });
+    return parts.find(p=>p.id===tab);
   }
-  // 스크롤 위치에 따라 점프바 강조
-  const spy = () => {
-    if(!$('view-newsletter').classList.contains('show')) return;
-    let cur=null; document.querySelectorAll('.nl-sec').forEach(s=>{ if(s.getBoundingClientRect().top<120) cur=s.id.slice(3); });
-    document.querySelectorAll('#jump a').forEach(a=>a.classList.toggle('on',a.dataset.j===cur));
-  };
-  window.addEventListener('scroll',spy,{passive:true});
 
   /* ---------- notes ---------- */
   let nKind=null, nEditing=null, nMood='';
@@ -535,11 +532,10 @@ input[type=date].in{color-scheme:light;max-width:200px}
     const dateTxt = issue ? fmtDate(issue.date)+' 발행' : '아직 발행 전';
     if(v==='newsletter'){
       $('pageTitle').textContent='뉴스레터';
-      $('pageSub').textContent=`${dateTxt} · 6개 분야 + 리더 발언을 한 페이지에`;
-      renderNewsletter(); $('view-newsletter').classList.add('show');
-      const target = sub && $('ns-'+sub);
-      if(target){ requestAnimationFrame(()=>target.scrollIntoView({behavior:'smooth'})); } else window.scrollTo(0,0);
-      spy(); return;
+      const cur = renderNewsletter(sub||'all'); $('view-newsletter').classList.add('show');
+      $('pageTitle').textContent = cur ? `뉴스레터 · ${cur.title}` : '뉴스레터';
+      $('pageSub').textContent = cur ? `${dateTxt} · ${cur.desc}` : `${dateTxt} · 6개 분야 + 리더 발언 전체`;
+      window.scrollTo(0,0); return;
     }
     if(NOTES[v]){
       $('pageTitle').textContent=NOTES[v].title; $('pageSub').textContent=NOTES[v].sub;
