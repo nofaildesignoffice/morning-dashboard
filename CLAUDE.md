@@ -1,4 +1,4 @@
-﻿# Morning Dashboard (모닝 브리핑)
+# Morning Dashboard (모닝 브리핑)
 
 개인 아침 대시보드. GitHub Pages(main 브랜치)로 서비스된다. 매일 06:30 사용자 PC의 작업 스케줄러가 `pipeline/run.sh`를 실행한다.
 
