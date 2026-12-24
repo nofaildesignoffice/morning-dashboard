@@ -42,12 +42,25 @@
   "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/": "2026-12-24",
   "https://oilprice.com/Energy/Energy-General/China-Eyes-Rare-Earth-Export-Ban-as-US-Chip-War-Escalates.html": "2026-12-24",
   "https://www.etnews.com/20261223000385": "2026-12-24",
-  "https://www.teslarati.com/tesla-cybercab-drives-itself-owners-house-completing-first-delivery-autonomously/": "2026-12-24",
-  "https://x.com/sama/status/2135841878721589325": "2026-12-24",
-  "https://x.com/mustafasuleyman/status/2135752556836188189": "2026-12-24",
+  "https://www.teslarati.com/tesla-cybercab-drives-itself-owners-house-completing-first-delivery-autonomously/": "2026-12-25",
+  "https://x.com/sama/status/2135841878721589325": "2026-12-25",
+  "https://x.com/mustafasuleyman/status/2135752556836188189": "2026-12-25",
   "https://x.com/NickTimiraos/status/2135732062552560042": "2026-12-24",
   "https://x.com/adcock_brett/status/2135405574384984472": "2026-12-24",
-  "https://x.com/elonmusk/status/2135805341401329983": "2026-12-24"
+  "https://x.com/elonmusk/status/2135805341401329983": "2026-12-24",
+  "https://www.etnews.com/20261224000189": "2026-12-25",
+  "https://www.mk.co.kr/news/economy/12242066": "2026-12-25",
+  "https://www.mk.co.kr/news/economy/12242659": "2026-12-25",
+  "https://www.mk.co.kr/news/economy/12242568": "2026-12-25",
+  "https://www.cnbc.com/2026/12/24/us-treasury-yields-holiday-week.html": "2026-12-25",
+  "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html": "2026-12-25",
+  "https://thenextweb.com/news/google-ai-overviews-ads-intentional-discovery-gemini": "2026-12-25",
+  "https://www.seroundtable.com/openai-chatgpt-search-ranks-web-results-42844.html": "2026-12-25",
+  "https://news.hada.io/topic?id=39635&utm_source=geeknews&utm_medium=rss&utm_campaign=news": "2026-12-25",
+  "https://www.scmp.com/tech/tech-war/article/3379192/chinese-podcast-platform-accuses-anthropic-aggressive-data-scraping": "2026-12-25",
+  "https://www.scmp.com/tech/tech-trends/article/3379254/unitree-deploys-humanoid-robots-car-parts-factory-amid-pivot-industrial-applications": "2026-12-25",
+  "https://spectrum.ieee.org/wheeled-humanoid-robot": "2026-12-25",
+  "https://x.com/satyanadella/status/2135897554567184725": "2026-12-25"
  },
  "slugs": {
   "kr-2027-economic-policy-direction": {
@@ -177,6 +190,58 @@
   "tesla-cybercab-first-customer-delivery": {
    "date": "2026-12-24",
    "title": "테슬라 사이버캡, 첫 고객 인도 완료…스스로 주행해 도착"
+  },
+  "oil-price-cap-14th-freeze-2026-12": {
+   "date": "2026-12-25",
+   "title": "정부, 14차 석유 최고가격 동결…정유사 보전금 1조78억원"
+  },
+  "korea-finance-hacking-kfb-2026-12": {
+   "date": "2026-12-25",
+   "title": "은행연합회 해킹…대출모집인 5만9000명 정보 유출"
+  },
+  "nps-domestic-equity-saa-2026-12": {
+   "date": "2026-12-25",
+   "title": "국민연금, 내년 1월부터 국내주식 비중 허용범위 ±4.0%p로 축소"
+  },
+  "bank-nim-spread-below-1pt-2026-12": {
+   "date": "2026-12-25",
+   "title": "5대 은행 예대금리차 1%P 아래로…역대 최저"
+  },
+  "us-pce-hot-fed-hike-pricing-2026-12": {
+   "date": "2026-12-25",
+   "title": "11월 PCE 3.8%·근원 3.4%…1월 금리 인상 85% 반영"
+  },
+  "uae-exits-world-liberty-2026-12": {
+   "date": "2026-12-25",
+   "title": "UAE 투자자, 트럼프 가문 크립토 은행 지분 49%도 포기"
+  },
+  "google-ai-overviews-sponsored-gemini-2026-12": {
+   "date": "2026-12-25",
+   "title": "구글, AI 개요·AI 모드에 제미나이 설명형 '스폰서' 광고 시험"
+  },
+  "openai-chatgpt-search-ranking-doc-2026-12": {
+   "date": "2026-12-25",
+   "title": "OpenAI, ChatGPT 검색 순위·개인화 기준 문서 공개"
+  },
+  "nvidia-frontier-model-company-2026-12": {
+   "date": "2026-12-25",
+   "title": "젠슨 황 \"엔비디아는 프런티어 AI 모델 기업이 될 것\""
+  },
+  "wavpub-blocks-anthropic-crawler-2026-12": {
+   "date": "2026-12-25",
+   "title": "중국 팟캐스트 플랫폼 WavPub, 앤트로픽 크롤러 차단"
+  },
+  "unitree-humanoid-car-parts-factory-2026-12": {
+   "date": "2026-12-25",
+   "title": "유니트리, 자동차 부품 공장에 휴머노이드 투입"
+  },
+  "wheeled-humanoids-2027-2026-12": {
+   "date": "2026-12-25",
+   "title": "휴머노이드, 다리 대신 바퀴로 현장 투입 가속"
+  },
+  "tesla-cybercab-first-delivery-2026-12": {
+   "date": "2026-12-25",
+   "title": "테슬라 사이버캡, 첫 고객 인도 완료"
   }
  }
 }
